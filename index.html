@@ -70,6 +70,14 @@
   .pill.on i{background:var(--green);box-shadow:0 0 0 3px rgba(22,163,74,.16)}
   @keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
 
+  .langbtn{
+    display:inline-flex;align-items:center;gap:7px;
+    background:#fff;border:1px solid var(--line-strong);color:#334155;
+    padding:8px 14px;border-radius:999px;font-size:12.5px;font-weight:700;cursor:pointer;transition:.18s;
+  }
+  .langbtn:hover{border-color:var(--accent);color:#1d4ed8;background:#f5f9ff}
+  .langbtn .ic{width:15px;height:15px}
+
   .sos{
     display:inline-flex;align-items:center;gap:8px;
     background:linear-gradient(135deg,#ef4444,#b91c1c); color:#fff; border:none; cursor:pointer;
@@ -341,6 +349,7 @@
   <symbol id="i-star" viewBox="0 0 24 24"><polygon points="12 3 14.7 9.2 21.4 9.9 16.4 14.3 17.8 20.9 12 17.5 6.2 20.9 7.6 14.3 2.6 9.9 9.3 9.2"/></symbol>
   <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 20a6 6 0 0 1 12 0"/><path d="M16 11a3 3 0 1 0 0-6"/><path d="M17.5 20a5.5 5.5 0 0 0-3-4.9"/></symbol>
   <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-9a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 4.6-7 9-7 9z"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18z"/></symbol>
   <!-- brands -->
   <symbol id="i-facebook" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M13.5 21v-7h2.6l.4-3h-3V9.2c0-.9.3-1.5 1.6-1.5h1.5V5.1c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.4-4 4V11H7.5v3h2.7v7z"/></symbol>
   <symbol id="i-xbrand" viewBox="0 0 24 24"><line x1="5" y1="5" x2="19" y2="19"/><line x1="19" y1="5" x2="5" y2="19"/></symbol>
@@ -361,29 +370,33 @@
       </div>
       <div>
         <h1>GuardianLink</h1>
-        <p>AI Social Safety &amp; Accessibility Platform</p>
+        <p data-i18n="brand_sub">AI Social Safety &amp; Accessibility Platform</p>
       </div>
     </div>
     <div class="topright">
-      <span class="pill live"><i></i> AI Engine: Live</span>
-      <span class="pill" id="bridgePill"><i></i> Analog Bridge: offline</span>
-      <span class="pill on"><i></i> Sign Avatar: on</span>
+      <span class="pill live"><i></i><span data-i18n="ai_engine_live">AI Engine: Live</span></span>
+      <span class="pill" id="bridgePill"><i></i><span id="bridgePillTxt" data-i18n="bridge_offline">Analog Bridge: offline</span></span>
+      <span class="pill on"><i></i><span data-i18n="sign_avatar_on">Sign Avatar: on</span></span>
+      <button class="langbtn" id="langBtn" title="Badilisha lugha / Switch language">
+        <svg class="ic" viewBox="0 0 24 24"><use href="#i-globe"/></svg>
+        <span id="langLabel">Kiswahili</span>
+      </button>
       <button class="sos" id="sosBtn">
         <svg class="ic" viewBox="0 0 24 24"><use href="#i-alert"/></svg>
-        Report Real-World Attack
+        <span data-i18n="sos_btn">Report Real-World Attack</span>
       </button>
     </div>
   </header>
 
   <!-- ================= TABS ================= -->
   <nav class="tabs" id="tabs">
-    <button class="tab active" data-view="dashboard"><svg class="ic" viewBox="0 0 24 24"><use href="#i-dashboard"/></svg>Dashboard</button>
-    <button class="tab" data-view="accounts"><svg class="ic" viewBox="0 0 24 24"><use href="#i-link"/></svg>Connect Accounts</button>
-    <button class="tab" data-view="monitor"><svg class="ic" viewBox="0 0 24 24"><use href="#i-pulse"/></svg>Live Monitor</button>
-    <button class="tab" data-view="guardian"><svg class="ic" viewBox="0 0 24 24"><use href="#i-shield"/></svg>AI Guardian</button>
-    <button class="tab" data-view="companion"><svg class="ic" viewBox="0 0 24 24"><use href="#i-chat"/></svg>Companion</button>
-    <button class="tab" data-view="access"><svg class="ic" viewBox="0 0 24 24"><use href="#i-access"/></svg>Accessibility</button>
-    <button class="tab" data-view="bridge"><svg class="ic" viewBox="0 0 24 24"><use href="#i-phone"/></svg>Analog / SSD Bridge</button>
+    <button class="tab active" data-view="dashboard"><svg class="ic" viewBox="0 0 24 24"><use href="#i-dashboard"/></svg><span data-i18n="tab_dashboard">Dashboard</span></button>
+    <button class="tab" data-view="accounts"><svg class="ic" viewBox="0 0 24 24"><use href="#i-link"/></svg><span data-i18n="tab_accounts">Connect Accounts</span></button>
+    <button class="tab" data-view="monitor"><svg class="ic" viewBox="0 0 24 24"><use href="#i-pulse"/></svg><span data-i18n="tab_monitor">Live Monitor</span></button>
+    <button class="tab" data-view="guardian"><svg class="ic" viewBox="0 0 24 24"><use href="#i-shield"/></svg><span data-i18n="tab_guardian">AI Guardian</span></button>
+    <button class="tab" data-view="companion"><svg class="ic" viewBox="0 0 24 24"><use href="#i-chat"/></svg><span data-i18n="tab_companion">Companion</span></button>
+    <button class="tab" data-view="access"><svg class="ic" viewBox="0 0 24 24"><use href="#i-access"/></svg><span data-i18n="tab_access">Accessibility</span></button>
+    <button class="tab" data-view="bridge"><svg class="ic" viewBox="0 0 24 24"><use href="#i-phone"/></svg><span data-i18n="tab_bridge">Analog / SSD Bridge</span></button>
   </nav>
 
   <div class="layout">
@@ -392,31 +405,31 @@
       <!-- ============ DASHBOARD ============ -->
       <section class="view active" id="view-dashboard">
         <div class="cards">
-          <div class="stat"><span>Comments scanned</span><b id="statComments">0</b></div>
-          <div class="stat"><span>Harmful flagged</span><b id="statFlagged" class="red">0</b></div>
-          <div class="stat"><span>Downloads tracked</span><b id="statDownloads">0</b></div>
-          <div class="stat"><span>Reshares tracked</span><b id="statReshares">0</b></div>
-          <div class="stat"><span>Accounts linked</span><b id="statAccounts" class="green">0</b></div>
+          <div class="stat"><span data-i18n="stat_comments">Comments scanned</span><b id="statComments">0</b></div>
+          <div class="stat"><span data-i18n="stat_flagged">Harmful flagged</span><b id="statFlagged" class="red">0</b></div>
+          <div class="stat"><span data-i18n="stat_downloads">Downloads tracked</span><b id="statDownloads">0</b></div>
+          <div class="stat"><span data-i18n="stat_reshares">Reshares tracked</span><b id="statReshares">0</b></div>
+          <div class="stat"><span data-i18n="stat_accounts">Accounts linked</span><b id="statAccounts" class="green">0</b></div>
         </div>
 
         <div class="grid2">
           <div class="card">
-            <h3><svg class="ic" viewBox="0 0 24 24"><use href="#i-shield"/></svg>Aggregate harm risk</h3>
+            <h3><svg class="ic" viewBox="0 0 24 24"><use href="#i-shield"/></svg><span data-i18n="risk_title">Aggregate harm risk</span></h3>
             <div class="ringwrap">
               <div class="ring" id="riskRing"><span id="riskVal">0%</span></div>
               <div style="flex:1;min-width:160px">
-                <div class="sw"><span>Threats / violence</span><b id="riskThreat" class="badge b-red">0</b></div>
-                <div class="sw"><span>Harassment</span><b id="riskHarr" class="badge b-amber">0</b></div>
-                <div class="sw"><span>Scam / phishing</span><b id="riskScam" class="badge b-blue">0</b></div>
-                <div class="sw"><span>Self-harm risk</span><b id="riskSelf" class="badge b-purple">0</b></div>
+                <div class="sw"><span data-i18n="risk_threat">Threats / violence</span><b id="riskThreat" class="badge b-red">0</b></div>
+                <div class="sw"><span data-i18n="risk_harr">Harassment</span><b id="riskHarr" class="badge b-amber">0</b></div>
+                <div class="sw"><span data-i18n="risk_scam">Scam / phishing</span><b id="riskScam" class="badge b-blue">0</b></div>
+                <div class="sw"><span data-i18n="risk_self">Self-harm risk</span><b id="riskSelf" class="badge b-purple">0</b></div>
               </div>
             </div>
             <div class="divider"></div>
-            <p class="hint">The AI engine classifies every incoming comment, download event and reshare in real time. Items above threshold are escalated to the <b>AI Guardian</b> panel and, if the analog bridge is connected, broadcast to your trusted contacts.</p>
+            <p class="hint" data-i18n="risk_hint">The AI engine classifies every incoming comment, download event and reshare in real time. Items above threshold are escalated to the AI Guardian panel and, if the analog bridge is connected, broadcast to your trusted contacts.</p>
           </div>
 
           <div class="card">
-            <h3><svg class="ic" viewBox="0 0 24 24"><use href="#i-pulse"/></svg>Live activity</h3>
+            <h3><svg class="ic" viewBox="0 0 24 24"><use href="#i-pulse"/></svg><span data-i18n="live_activity">Live activity</span></h3>
             <div class="feed mini" id="miniFeed"></div>
           </div>
         </div>
@@ -425,10 +438,10 @@
       <!-- ============ ACCOUNTS ============ -->
       <section class="view" id="view-accounts">
         <div class="card" style="margin-bottom:14px">
-          <h3><svg class="ic" viewBox="0 0 24 24"><use href="#i-link"/></svg>Connect a social account by profile link</h3>
+          <h3><svg class="ic" viewBox="0 0 24 24"><use href="#i-link"/></svg><span data-i18n="acc_title">Connect a social account by profile link</span></h3>
           <div class="row" style="margin-bottom:4px">
             <div style="flex:0 0 190px">
-              <label style="margin-top:0">Platform</label>
+              <label style="margin-top:0" data-i18n="acc_platform">Platform</label>
               <select id="platformSel">
                 <option value="Facebook">Facebook</option>
                 <option value="X / Twitter">X / Twitter</option>
@@ -440,24 +453,24 @@
               </select>
             </div>
             <div style="flex:1 1 260px">
-              <label style="margin-top:0">Profile link</label>
-              <input id="profileUrl" placeholder="https://social.example.com/@yourhandle" />
+              <label style="margin-top:0" data-i18n="acc_profile_link">Profile link</label>
+              <input id="profileUrl" data-i18n-ph="acc_profile_ph" placeholder="https://social.example.com/@yourhandle" />
             </div>
           </div>
           <div class="row" style="margin-top:14px">
             <button class="btn" id="connectBtn">
-              <svg class="ic" viewBox="0 0 24 24"><use href="#i-link"/></svg>Connect &amp; Start Monitoring
+              <svg class="ic" viewBox="0 0 24 24"><use href="#i-link"/></svg><span data-i18n="acc_connect">Connect &amp; Start Monitoring</span>
             </button>
             <button class="btn ghost" id="demoConnect">
-              <svg class="ic" viewBox="0 0 24 24"><use href="#i-bolt"/></svg>Auto-connect demo accounts
+              <svg class="ic" viewBox="0 0 24 24"><use href="#i-bolt"/></svg><span data-i18n="acc_demo">Auto-connect demo accounts</span>
             </button>
           </div>
-          <p class="hint" style="margin-top:12px">Demo mode: no real API calls are made. In production the link is resolved through the platform's OAuth + public-graph API and a monitoring webhook is registered.</p>
+          <p class="hint" style="margin-top:12px" data-i18n="acc_hint">Demo mode: no real API calls are made. In production the link is resolved through the platform's OAuth + public-graph API and a monitoring webhook is registered.</p>
         </div>
 
         <div class="card">
-          <h3><svg class="ic" viewBox="0 0 24 24"><use href="#i-users"/></svg>Connected accounts <span class="badge b-blue" id="acctCount">0</span></h3>
-          <div id="acctList"><p class="hint">No accounts connected yet.</p></div>
+          <h3><svg class="ic" viewBox="0 0 24 24"><use href="#i-users"/></svg><span data-i18n="acc_list_title">Connected accounts</span> <span class="badge b-blue" id="acctCount">0</span></h3>
+          <div id="acctList"><p class="hint" data-i18n="acc_none">No accounts connected yet.</p></div>
         </div>
       </section>
 
@@ -465,12 +478,12 @@
       <section class="view" id="view-monitor">
         <div class="card">
           <div class="row" style="margin-bottom:12px">
-            <h3 style="margin:0;flex:1"><svg class="ic" viewBox="0 0 24 24"><use href="#i-pulse"/></svg>Real-time stream</h3>
-            <button class="btn small ghost filter-btn active" data-filter="all">All</button>
-            <button class="btn small ghost filter-btn" data-filter="comment"><svg class="ic" viewBox="0 0 24 24"><use href="#i-comment"/></svg>Comments</button>
-            <button class="btn small ghost filter-btn" data-filter="download"><svg class="ic" viewBox="0 0 24 24"><use href="#i-download"/></svg>Downloads</button>
-            <button class="btn small ghost filter-btn" data-filter="reshare"><svg class="ic" viewBox="0 0 24 24"><use href="#i-reshare"/></svg>Reshares</button>
-            <button class="btn small ghost filter-btn" data-filter="flagged"><svg class="ic" viewBox="0 0 24 24"><use href="#i-flag"/></svg>Flagged</button>
+            <h3 style="margin:0;flex:1"><svg class="ic" viewBox="0 0 24 24"><use href="#i-pulse"/></svg><span data-i18n="mon_title">Real-time stream</span></h3>
+            <button class="btn small ghost filter-btn active" data-filter="all"><span data-i18n="f_all">All</span></button>
+            <button class="btn small ghost filter-btn" data-filter="comment"><svg class="ic" viewBox="0 0 24 24"><use href="#i-comment"/></svg><span data-i18n="f_comment">Comments</span></button>
+            <button class="btn small ghost filter-btn" data-filter="download"><svg class="ic" viewBox="0 0 24 24"><use href="#i-download"/></svg><span data-i18n="f_download">Downloads</span></button>
+            <button class="btn small ghost filter-btn" data-filter="reshare"><svg class="ic" viewBox="0 0 24 24"><use href="#i-reshare"/></svg><span data-i18n="f_reshare">Reshares</span></button>
+            <button class="btn small ghost filter-btn" data-filter="flagged"><svg class="ic" viewBox="0 0 24 24"><use href="#i-flag"/></svg><span data-i18n="f_flagged">Flagged</span></button>
           </div>
           <div class="feed" id="mainFeed"></div>
         </div>
@@ -479,32 +492,32 @@
       <!-- ============ GUARDIAN ============ -->
       <section class="view" id="view-guardian">
         <div class="card">
-          <h3><svg class="ic" viewBox="0 0 24 24"><use href="#i-shield"/></svg>AI harm interpretation &amp; flagged queue</h3>
-          <div id="guardianList"><p class="hint">No harmful content detected yet. Flagged items will appear here with category, confidence and recommended action.</p></div>
+          <h3><svg class="ic" viewBox="0 0 24 24"><use href="#i-shield"/></svg><span data-i18n="guard_title">AI harm interpretation &amp; flagged queue</span></h3>
+          <div id="guardianList"><p class="hint" data-i18n="guard_none">No harmful content detected yet. Flagged items will appear here with category, confidence and recommended action.</p></div>
         </div>
       </section>
 
       <!-- ============ COMPANION ============ -->
       <section class="view" id="view-companion">
         <div class="card chatbox">
-          <h3><svg class="ic" viewBox="0 0 24 24"><use href="#i-chat"/></svg>Companion chatbot — text or voice</h3>
+          <h3><svg class="ic" viewBox="0 0 24 24"><use href="#i-chat"/></svg><span data-i18n="comp_title">Companion chatbot — text or voice</span></h3>
           <div class="chatlog" id="chatlog"></div>
           <div class="chips" id="chatChips">
-            <span class="chip">I'm being harassed online</span>
-            <span class="chip">Someone is threatening me</span>
-            <span class="chip">How do I stay safe?</span>
-            <span class="chip">Report a real-world attack</span>
+            <span class="chip" data-i18n="chip_1">I'm being harassed online</span>
+            <span class="chip" data-i18n="chip_2">Someone is threatening me</span>
+            <span class="chip" data-i18n="chip_3">How do I stay safe?</span>
+            <span class="chip" data-i18n="chip_4">Report a real-world attack</span>
           </div>
           <div class="row" style="margin-top:6px">
-            <input id="chatInput" placeholder="Type a message, or press the mic to speak…" style="flex:1 1 200px" />
+            <input id="chatInput" data-i18n-ph="chat_ph" placeholder="Type a message, or press the mic to speak…" style="flex:1 1 200px" />
             <button class="mic" id="micBtn" title="Voice input">
               <svg class="ic" viewBox="0 0 24 24"><use href="#i-mic"/></svg>
             </button>
             <button class="btn" id="chatSend">
-              <svg class="ic" viewBox="0 0 24 24"><use href="#i-send"/></svg>Send
+              <svg class="ic" viewBox="0 0 24 24"><use href="#i-send"/></svg><span data-i18n="send">Send</span>
             </button>
           </div>
-          <p class="hint" style="margin-top:10px">The companion speaks its answers aloud and simultaneously signs them through the AI avatar.</p>
+          <p class="hint" style="margin-top:10px" data-i18n="comp_hint">The companion speaks its answers aloud and simultaneously signs them through the AI avatar.</p>
         </div>
       </section>
 
@@ -512,38 +525,38 @@
       <section class="view" id="view-access">
         <div class="grid2" style="margin-bottom:14px">
           <div class="card">
-            <h3><svg class="ic" viewBox="0 0 24 24"><use href="#i-hand"/></svg>Sign language interpreter</h3>
-            <p class="hint">Type anything — the AI avatar translates it into sign gestures and captions.</p>
-            <input id="signInput" placeholder="e.g. Hello, you are safe. Help is coming." style="margin-top:10px" />
+            <h3><svg class="ic" viewBox="0 0 24 24"><use href="#i-hand"/></svg><span data-i18n="sign_title">Sign language interpreter</span></h3>
+            <p class="hint" data-i18n="sign_desc">Type anything — the AI avatar translates it into sign gestures and captions.</p>
+            <input id="signInput" data-i18n-ph="sign_ph" placeholder="e.g. Hello, you are safe. Help is coming." style="margin-top:10px" />
             <div class="row" style="margin-top:10px">
               <button class="btn purple" id="signBtn">
-                <svg class="ic" viewBox="0 0 24 24"><use href="#i-hand"/></svg>Sign it
+                <svg class="ic" viewBox="0 0 24 24"><use href="#i-hand"/></svg><span data-i18n="sign_btn">Sign it</span>
               </button>
               <button class="btn ghost small" id="signDemo">
-                <svg class="ic" viewBox="0 0 24 24"><use href="#i-play"/></svg>Play demo sequence
+                <svg class="ic" viewBox="0 0 24 24"><use href="#i-play"/></svg><span data-i18n="sign_demo">Play demo sequence</span>
               </button>
             </div>
           </div>
 
           <div class="card">
-            <h3><svg class="ic" viewBox="0 0 24 24"><use href="#i-volume"/></svg>Voice assistant (blind / low-vision)</h3>
-            <p class="hint">The assistant narrates the screen, reads alerts aloud and accepts spoken commands.</p>
+            <h3><svg class="ic" viewBox="0 0 24 24"><use href="#i-volume"/></svg><span data-i18n="voice_title">Voice assistant (blind / low-vision)</span></h3>
+            <p class="hint" data-i18n="voice_desc">The assistant narrates the screen, reads alerts aloud and accepts spoken commands.</p>
             <div class="row" style="margin-top:12px">
-              <button class="btn small ghost" data-narrate="dashboard"><svg class="ic" viewBox="0 0 24 24"><use href="#i-dashboard"/></svg>Describe dashboard</button>
-              <button class="btn small ghost" data-narrate="alerts"><svg class="ic" viewBox="0 0 24 24"><use href="#i-flag"/></svg>Read latest alerts</button>
-              <button class="btn small ghost" data-narrate="help"><svg class="ic" viewBox="0 0 24 24"><use href="#i-warncircle"/></svg>What can I say?</button>
+              <button class="btn small ghost" data-narrate="dashboard"><svg class="ic" viewBox="0 0 24 24"><use href="#i-dashboard"/></svg><span data-i18n="narr_dashboard">Describe dashboard</span></button>
+              <button class="btn small ghost" data-narrate="alerts"><svg class="ic" viewBox="0 0 24 24"><use href="#i-flag"/></svg><span data-i18n="narr_alerts">Read latest alerts</span></button>
+              <button class="btn small ghost" data-narrate="help"><svg class="ic" viewBox="0 0 24 24"><use href="#i-warncircle"/></svg><span data-i18n="narr_help">What can I say?</span></button>
             </div>
             <div class="divider"></div>
             <button class="btn green" id="blindMic" style="width:100%">
-              <svg class="ic" viewBox="0 0 24 24"><use href="#i-mic"/></svg>Speak a command
+              <svg class="ic" viewBox="0 0 24 24"><use href="#i-mic"/></svg><span data-i18n="voice_btn">Speak a command</span>
             </button>
-            <p class="hint" style="margin-top:10px">Try: “read my alerts”, “describe dashboard”, “report attack”, “call for help”.</p>
+            <p class="hint" style="margin-top:10px" data-i18n="voice_hint">Try: “read my alerts”, “describe dashboard”, “report attack”, “call for help”.</p>
           </div>
         </div>
 
         <div class="card">
-          <h3><svg class="ic" viewBox="0 0 24 24"><use href="#i-access"/></svg>Non-verbal / speech-impaired communicator (AAC)</h3>
-          <p class="hint" style="margin-bottom:14px">Tap a card — the system speaks the phrase aloud, signs it, and can send it to your emergency contacts.</p>
+          <h3><svg class="ic" viewBox="0 0 24 24"><use href="#i-access"/></svg><span data-i18n="aac_title">Non-verbal / speech-impaired communicator (AAC)</span></h3>
+          <p class="hint" style="margin-bottom:14px" data-i18n="aac_hint">Tap a card — the system speaks the phrase aloud, signs it, and can send it to your emergency contacts.</p>
           <div class="aac" id="aacGrid"></div>
         </div>
       </section>
@@ -552,11 +565,11 @@
       <section class="view" id="view-bridge">
         <div class="grid2">
           <div class="card">
-            <h3><svg class="ic" viewBox="0 0 24 24"><use href="#i-phone"/></svg>SSD bridge — analog phone connectivity</h3>
-            <p class="hint">The SSD (Supplementary Service Data) layer lets GuardianLink reach legacy analog / feature phones over GSM signalling — no smartphone or internet required on the receiving end.</p>
-            <label>Trusted analog number</label>
+            <h3><svg class="ic" viewBox="0 0 24 24"><use href="#i-phone"/></svg><span data-i18n="bridge_title">SSD bridge — analog phone connectivity</span></h3>
+            <p class="hint" data-i18n="bridge_desc">The SSD (Supplementary Service Data) layer lets GuardianLink reach legacy analog / feature phones over GSM signalling — no smartphone or internet required on the receiving end.</p>
+            <label data-i18n="bridge_number">Trusted analog number</label>
             <input id="analogNumber" value="+254 7XX XXX XXX" />
-            <label>SSD service profile</label>
+            <label data-i18n="bridge_profile">SSD service profile</label>
             <select id="ssdProfile">
               <option>SSD-SAFETY-V1 (SMS + USSD fallback)</option>
               <option>SSD-VOICE-BRIDGE (DTMF relay)</option>
@@ -564,26 +577,26 @@
             </select>
             <div class="row" style="margin-top:14px">
               <button class="btn green" id="ssdBridge">
-                <svg class="ic" viewBox="0 0 24 24"><use href="#i-phone"/></svg>Establish SSD link
+                <svg class="ic" viewBox="0 0 24 24"><use href="#i-phone"/></svg><span data-i18n="bridge_link">Establish SSD link</span>
               </button>
               <button class="btn ghost small" id="ssdHang">
-                <svg class="ic" viewBox="0 0 24 24"><use href="#i-x"/></svg>Disconnect
+                <svg class="ic" viewBox="0 0 24 24"><use href="#i-x"/></svg><span data-i18n="bridge_hang">Disconnect</span>
               </button>
             </div>
             <div class="divider"></div>
             <button class="btn red" id="ssdBroadcast" style="width:100%">
-              <svg class="ic" viewBox="0 0 24 24"><use href="#i-megaphone"/></svg>Broadcast SOS to analog phones
+              <svg class="ic" viewBox="0 0 24 24"><use href="#i-megaphone"/></svg><span data-i18n="bridge_sos">Broadcast SOS to analog phones</span>
             </button>
           </div>
 
           <div class="card">
-            <h3><svg class="ic" viewBox="0 0 24 24"><use href="#i-file"/></svg>Bridge console</h3>
+            <h3><svg class="ic" viewBox="0 0 24 24"><use href="#i-file"/></svg><span data-i18n="bridge_console">Bridge console</span></h3>
             <div class="log" id="ssdLog"><span class="dim">[idle] awaiting link establishment…</span></div>
           </div>
         </div>
 
         <div class="card" style="margin-top:14px">
-          <h3><svg class="ic" viewBox="0 0 24 24"><use href="#i-file"/></svg>SSD command reference (demo)</h3>
+          <h3><svg class="ic" viewBox="0 0 24 24"><use href="#i-file"/></svg><span data-i18n="bridge_ref">SSD command reference (demo)</span></h3>
           <div class="log" style="height:auto;color:#1d4ed8">
 AT+CGDCONT=1,"IP","ssd.analog.gw"      <span class="dim">// set PDP context</span><br>
 ATD*99***1#                            <span class="dim">// dial SSD gateway</span><br>
@@ -599,7 +612,7 @@ AT+DTMF=1,"1"                          <span class="dim">// DTMF relay for voice
     <!-- ================= SIDEBAR ================= -->
     <aside class="sidebar">
       <div class="card avatar-card">
-        <h3><svg class="ic" viewBox="0 0 24 24"><use href="#i-access"/></svg>AI sign avatar</h3>
+        <h3><svg class="ic" viewBox="0 0 24 24"><use href="#i-access"/></svg><span data-i18n="side_avatar">AI sign avatar</span></h3>
         <svg id="avatarSvg" viewBox="0 0 200 230">
           <ellipse class="shadow" cx="100" cy="212" rx="58" ry="9"/>
           <line id="spine" class="limb" x1="100" y1="80" x2="100" y2="160"/>
@@ -612,18 +625,18 @@ AT+DTMF=1,"1"                          <span class="dim">// DTMF relay for voice
         </svg>
         <div class="caption" id="avatarCaption">Ready<small>AI interpreter standing by</small></div>
         <div class="divider"></div>
-        <div class="sw"><span>Voice output</span><span class="pill on"><i></i>on</span></div>
-        <div class="sw"><span>Caption sync</span><span class="pill on"><i></i>on</span></div>
-        <div class="sw"><span>Haptic relay</span><span class="pill"><i></i>idle</span></div>
+        <div class="sw"><span data-i18n="side_voice">Voice output</span><span class="pill on"><i></i><span data-i18n="on">on</span></span></div>
+        <div class="sw"><span data-i18n="side_caption">Caption sync</span><span class="pill on"><i></i><span data-i18n="on">on</span></span></div>
+        <div class="sw"><span data-i18n="side_haptic">Haptic relay</span><span class="pill"><i></i><span data-i18n="idle">idle</span></span></div>
       </div>
 
       <div class="card" style="margin-top:14px">
-        <h3><svg class="ic" viewBox="0 0 24 24"><use href="#i-pulse"/></svg>System status</h3>
-        <div class="sw"><span>AI harm engine</span><span class="badge b-green">ACTIVE</span></div>
-        <div class="sw"><span>Comment monitor</span><span class="badge b-green">ACTIVE</span></div>
-        <div class="sw"><span>Download tracker</span><span class="badge b-green">ACTIVE</span></div>
-        <div class="sw"><span>Reshare tracker</span><span class="badge b-green">ACTIVE</span></div>
-        <div class="sw"><span>Analog bridge</span><span class="badge b-amber" id="bridgeBadge">OFFLINE</span></div>
+        <h3><svg class="ic" viewBox="0 0 24 24"><use href="#i-pulse"/></svg><span data-i18n="side_status">System status</span></h3>
+        <div class="sw"><span data-i18n="sys_harm">AI harm engine</span><span class="badge b-green" data-i18n="st_active">ACTIVE</span></div>
+        <div class="sw"><span data-i18n="sys_comments">Comment monitor</span><span class="badge b-green" data-i18n="st_active">ACTIVE</span></div>
+        <div class="sw"><span data-i18n="sys_downloads">Download tracker</span><span class="badge b-green" data-i18n="st_active">ACTIVE</span></div>
+        <div class="sw"><span data-i18n="sys_reshares">Reshare tracker</span><span class="badge b-green" data-i18n="st_active">ACTIVE</span></div>
+        <div class="sw"><span data-i18n="sys_bridge">Analog bridge</span><span class="badge b-amber" id="bridgeBadge" data-i18n="st_offline">OFFLINE</span></div>
       </div>
     </aside>
   </div>
@@ -632,18 +645,18 @@ AT+DTMF=1,"1"                          <span class="dim">// DTMF relay for voice
 <!-- ================= SOS MODAL ================= -->
 <div class="modal" id="sosModal">
   <div class="modal-card">
-    <h2><svg class="ic" viewBox="0 0 24 24"><use href="#i-alert"/></svg>Real-world attack reported</h2>
-    <p id="sosLead">Escalating your emergency broadcast now…</p>
+    <h2><svg class="ic" viewBox="0 0 24 24"><use href="#i-alert"/></svg><span data-i18n="sos_title">Real-world attack reported</span></h2>
+    <p id="sosLead" data-i18n="sos_lead1">Escalating your emergency broadcast now…</p>
     <ul class="steps" id="sosSteps">
-      <li><span class="dot"></span> Capture device GPS + timestamp</li>
-      <li><span class="dot"></span> Notify trusted contacts (push + SMS)</li>
-      <li><span class="dot"></span> Relay to nearest response unit</li>
-      <li><span class="dot"></span> Broadcast to analog phones via SSD bridge</li>
-      <li><span class="dot"></span> Start 30-second ambient audio recording</li>
+      <li><span class="dot"></span><span data-i18n="sos_step1">Capture device GPS + timestamp</span></li>
+      <li><span class="dot"></span><span data-i18n="sos_step2">Notify trusted contacts (push + SMS)</span></li>
+      <li><span class="dot"></span><span data-i18n="sos_step3">Relay to nearest response unit</span></li>
+      <li><span class="dot"></span><span data-i18n="sos_step4">Broadcast to analog phones via SSD bridge</span></li>
+      <li><span class="dot"></span><span data-i18n="sos_step5">Start 30-second ambient audio recording</span></li>
     </ul>
     <div class="row">
-      <button class="btn red" id="sosClose"><svg class="ic" viewBox="0 0 24 24"><use href="#i-x"/></svg>Close</button>
-      <button class="btn ghost" id="sosCancel"><svg class="ic" viewBox="0 0 24 24"><use href="#i-ban"/></svg>Cancel alarm</button>
+      <button class="btn red" id="sosClose"><svg class="ic" viewBox="0 0 24 24"><use href="#i-x"/></svg><span data-i18n="close">Close</span></button>
+      <button class="btn ghost" id="sosCancel"><svg class="ic" viewBox="0 0 24 24"><use href="#i-ban"/></svg><span data-i18n="cancel_alarm">Cancel alarm</span></button>
     </div>
   </div>
 </div>
@@ -652,8 +665,8 @@ AT+DTMF=1,"1"                          <span class="dim">// DTMF relay for voice
 
 <script>
 /* =========================================================
-   GuardianLink — DEMO SCRIPT
-   All behaviour below is simulated for demonstration only.
+   GuardianLink — BILINGUAL (EN / SW) DEMO SCRIPT
+   Everything below is simulated for demonstration only.
    ========================================================= */
 
 const $  = (s, r = document) => r.querySelector(s);
@@ -661,18 +674,374 @@ const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const rand = arr => arr[Math.floor(Math.random() * arr.length)];
 const rint = (a, b) => Math.floor(Math.random() * (b - a + 1)) + a;
 const timeStr = () => new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+const ICON = (n, cls = '') => `<svg class="ic ${cls}" viewBox="0 0 24 24"><use href="#i-${n}"/></svg>`;
 
-/* icon helper for dynamically generated markup */
-const ICON = (n, cls = '') =>
-  `<svg class="ic ${cls}" viewBox="0 0 24 24"><use href="#i-${n}"/></svg>`;
+/* =========================================================
+   0. LANGUAGE ENGINE
+   ========================================================= */
+const LANG = { current: 'en' };
 
-/* ---------- toast ---------- */
-function toast(msg) {
-  const t = document.createElement('div');
-  t.className = 'toast';
-  t.textContent = msg;
-  $('#toastWrap').appendChild(t);
-  setTimeout(() => { t.style.opacity = '0'; t.style.transition = '.4s'; setTimeout(() => t.remove(), 400); }, 2600);
+const I18N = {
+  en: {
+    brand_sub: 'AI Social Safety & Accessibility Platform',
+    ai_engine_live: 'AI Engine: Live',
+    bridge_offline: 'Analog Bridge: offline',
+    bridge_linked: 'Analog Bridge: linked',
+    sign_avatar_on: 'Sign Avatar: on',
+    sos_btn: 'Report Real-World Attack',
+
+    tab_dashboard: 'Dashboard', tab_accounts: 'Connect Accounts', tab_monitor: 'Live Monitor',
+    tab_guardian: 'AI Guardian', tab_companion: 'Companion', tab_access: 'Accessibility',
+    tab_bridge: 'Analog / SSD Bridge',
+
+    stat_comments: 'Comments scanned', stat_flagged: 'Harmful flagged',
+    stat_downloads: 'Downloads tracked', stat_reshares: 'Reshares tracked',
+    stat_accounts: 'Accounts linked',
+
+    risk_title: 'Aggregate harm risk',
+    risk_threat: 'Threats / violence', risk_harr: 'Harassment',
+    risk_scam: 'Scam / phishing', risk_self: 'Self-harm risk',
+    risk_hint: 'The AI engine classifies every incoming comment, download event and reshare in real time. Items above threshold are escalated to the AI Guardian panel and, if the analog bridge is connected, broadcast to your trusted contacts.',
+    live_activity: 'Live activity',
+
+    acc_title: 'Connect a social account by profile link',
+    acc_platform: 'Platform', acc_profile_link: 'Profile link',
+    acc_profile_ph: 'https://social.example.com/@yourhandle',
+    acc_connect: 'Connect & Start Monitoring',
+    acc_demo: 'Auto-connect demo accounts',
+    acc_hint: "Demo mode: no real API calls are made. In production the link is resolved through the platform's OAuth + public-graph API and a monitoring webhook is registered.",
+    acc_list_title: 'Connected accounts',
+    acc_none: 'No accounts connected yet.',
+    acc_scanning: 'SCANNING…', acc_monitoring: 'MONITORING',
+    acc_connected: '{p} account connected — monitoring enabled',
+    acc_connected_speech: '{p} account connected. Monitoring is now active.',
+    acc_invalid: 'Please enter a valid profile link (https://…)',
+
+    mon_title: 'Real-time stream',
+    f_all: 'All', f_comment: 'Comments', f_download: 'Downloads',
+    f_reshare: 'Reshares', f_flagged: 'Flagged',
+    badge_comment: 'COMMENT', badge_download: 'DOWNLOAD',
+    badge_reshare: 'RESHARE', badge_clean: 'CLEAN',
+    feed_download: 'Downloaded your post — <b>{post}</b>',
+    feed_reshare: 'Reshared your post — <b>{post}</b>',
+
+    guard_title: 'AI harm interpretation & flagged queue',
+    guard_none: 'No harmful content detected yet. Flagged items will appear here with category, confidence and recommended action.',
+    guard_escalate: 'Escalate', guard_dismiss: 'Dismiss',
+    guard_block: 'Block user', guard_evidence: 'Save evidence',
+    guard_escalated_toast: 'Escalated to trusted contacts + saved to evidence vault',
+    guard_escalated_speech: 'Escalation recorded. Your trusted contacts have been notified.',
+    guard_done: 'Done',
+
+    comp_title: 'Companion chatbot — text or voice',
+    chip_1: "I'm being harassed online",
+    chip_2: 'Someone is threatening me',
+    chip_3: 'How do I stay safe?',
+    chip_4: 'Report a real-world attack',
+    chat_ph: 'Type a message, or press the mic to speak…',
+    send: 'Send',
+    comp_hint: 'The companion speaks its answers aloud and simultaneously signs them through the AI avatar.',
+
+    sign_title: 'Sign language interpreter',
+    sign_desc: 'Type anything — the AI avatar translates it into sign gestures and captions.',
+    sign_ph: 'e.g. Hello, you are safe. Help is coming.',
+    sign_btn: 'Sign it', sign_demo: 'Play demo sequence',
+    sign_empty: 'Type something to sign first',
+    sign_ok: 'Signing + speaking',
+    sign_demo_toast: 'Playing demo sign sequence',
+
+    voice_title: 'Voice assistant (blind / low-vision)',
+    voice_desc: 'The assistant narrates the screen, reads alerts aloud and accepts spoken commands.',
+    narr_dashboard: 'Describe dashboard', narr_alerts: 'Read latest alerts',
+    narr_help: 'What can I say?',
+    voice_btn: 'Speak a command',
+    voice_hint: 'Try: “read my alerts”, “describe dashboard”, “report attack”, “call for help”.',
+    narrating: 'Narrating…',
+    narr_dashboard_text: 'Dashboard. {c} comments scanned. {f} flagged as harmful. {d} downloads tracked. {r} reshares tracked. {a} accounts connected. Overall harm risk is {p} percent.',
+    narr_alerts_latest: 'Latest alert: {text}',
+    narr_alerts_none: 'There are no flagged alerts right now. Your accounts are clean.',
+    narr_help_text: 'You can say: read my alerts, describe dashboard, report attack, call for help, or ask me to sign a message.',
+
+    aac_title: 'Non-verbal / speech-impaired communicator (AAC)',
+    aac_hint: 'Tap a card — the system speaks the phrase aloud, signs it, and can send it to your emergency contacts.',
+    aac_help: 'I need help right now',
+    aac_danger: 'There is danger near me',
+    aac_stop: 'Please stop',
+    aac_medical: 'I need medical assistance',
+    aac_home: 'I want to go home',
+    aac_water: 'I need water',
+    aac_scared: 'I am scared',
+    aac_safe: 'I am safe',
+    aac_contact: 'Call my emergency contact',
+    aac_police: 'Call the police',
+    aac_trusted: 'I need a trusted person',
+    aac_thanks: 'Thank you for helping me',
+    aac_spoken: 'Spoken + signed: {p}',
+    aac_broadcast: 'Also broadcast to trusted contacts via SSD bridge',
+
+    bridge_title: 'SSD bridge — analog phone connectivity',
+    bridge_desc: 'The SSD (Supplementary Service Data) layer lets GuardianLink reach legacy analog / feature phones over GSM signalling — no smartphone or internet required on the receiving end.',
+    bridge_number: 'Trusted analog number',
+    bridge_profile: 'SSD service profile',
+    bridge_link: 'Establish SSD link',
+    bridge_hang: 'Disconnect',
+    bridge_sos: 'Broadcast SOS to analog phones',
+    bridge_console: 'Bridge console',
+    bridge_ref: 'SSD command reference (demo)',
+    bridge_idle: '[idle] awaiting link establishment…',
+    bridge_up_toast: 'SSD analog bridge established',
+    bridge_up_speech: 'Analog phone bridge connected. Legacy phones can now receive your alerts.',
+    bridge_down_toast: 'Analog bridge disconnected',
+    bridge_offline_toast: 'Bridge offline — establishing SSD link first…',
+    bridge_sos_toast: 'SOS broadcast to analog phones',
+    bridge_sos_speech: 'SOS broadcast sent to your analog contacts.',
+    bridge_initialised: 'SSD subsystem initialised — awaiting user action',
+
+    side_avatar: 'AI sign avatar',
+    avatar_ready: 'Ready',
+    avatar_ready_sub: 'AI interpreter standing by',
+    side_voice: 'Voice output', side_caption: 'Caption sync', side_haptic: 'Haptic relay',
+    on: 'on', idle: 'idle',
+    side_status: 'System status',
+    sys_harm: 'AI harm engine', sys_comments: 'Comment monitor',
+    sys_downloads: 'Download tracker', sys_reshares: 'Reshare tracker', sys_bridge: 'Analog bridge',
+    st_active: 'ACTIVE', st_offline: 'OFFLINE', st_linked: 'LINKED',
+
+    sos_title: 'Real-world attack reported',
+    sos_lead1: 'Escalating your emergency broadcast now…',
+    sos_lead2: 'Help is on the way. Trusted contacts, emergency services and analog phones have been alerted. Stay on this screen.',
+    sos_step1: 'Capture device GPS + timestamp',
+    sos_step2: 'Notify trusted contacts (push + SMS)',
+    sos_step3: 'Relay to nearest response unit',
+    sos_step4: 'Broadcast to analog phones via SSD bridge',
+    sos_step5: 'Start 30-second ambient audio recording',
+    close: 'Close', cancel_alarm: 'Cancel alarm',
+    sos_speech: 'Emergency reported. Alerting your trusted contacts and sharing your location now.',
+    sos_contacts_toast: 'Trusted contacts notified',
+    sos_done_toast: 'Emergency escalation complete',
+    sos_cancelled_toast: 'Alarm cancelled',
+    sos_cancelled_speech: 'Alarm cancelled.',
+
+    critical_toast: 'Critical harm detected — escalated',
+    mic_unsupported: 'Voice input not supported in this browser — please type instead.',
+    mic_error: 'Microphone error — check permissions.',
+    lang_switched: 'Language switched to English.',
+    lang_switched_speech: 'Language set to English.',
+
+    bot_hello: "Hello. I'm your GuardianLink companion. I can monitor your accounts, explain flagged comments, or get help to you fast. What's going on?",
+    bot_thanks: 'Always here. Stay safe out there.',
+    bot_harass: "I'm sorry that's happening. Here's what I've prepared:<br>• I flagged the accounts involved and muted them from your feed.<br>• I saved screenshots to your evidence vault.<br>• Would you like me to escalate to your trusted contacts?",
+    bot_threat: "That's a serious safety concern. I've marked it <b>critical</b>.<br>Press the red <b>Report Real-World Attack</b> button if you feel unsafe right now — I will alert your contacts, share your location, and bridge to analog phones.",
+    bot_safe: 'Quick safety checklist:<br>1. Lock your profile to friends-only.<br>2. Enable 2FA on every connected account.<br>3. Never share your address or phone number publicly.<br>4. Use the block + report flow — I can do it for you automatically.',
+    bot_report: 'I can escalate this instantly. Choose one:<br>• <b>Real-world attack</b> → press the red SOS button.<br>• <b>Online abuse</b> → open AI Guardian → Escalate.<br>• <b>Analog bridge</b> → I can send an SSD alert to a feature phone.',
+    bot_sign: 'I sign everything I say through the AI avatar on the right, and the voice assistant can narrate the whole screen. Both are always on.',
+    bot_download: "I've logged <b>{d}</b> downloads and <b>{r}</b> reshares of your posts so far. You can see the live stream in the Monitor tab.",
+    bot_default: "I've noted that. I'm watching your connected accounts in real time — nothing harmful matches your message yet, but I'll flag anything that does. You can also say \"report attack\" or \"read my alerts\".",
+    bot_welcome: "Hello — I'm your <b>GuardianLink companion</b>.<br>I monitor your connected accounts for harmful comments, track downloads and reshares, and I can get help to you instantly.<br><br>You can type, or press the microphone to speak. Everything I say is also signed by the avatar.",
+    boot_speech: 'GuardianLink is online. Monitoring is active.',
+
+    cat_violence: 'Violence / Threat', cat_harass: 'Harassment', cat_hate: 'Hate Speech',
+    cat_scam: 'Scam / Phishing', cat_self: 'Self-Harm Risk', cat_privacy: 'Doxxing / Privacy',
+    cat_neutral: 'Neutral',
+
+    g_ready: 'Ready', g_ready_n: 'AI interpreter standing by',
+    g_hello: 'Hello!', g_hello_n: 'greeting',
+    g_thanks: 'Thank you', g_thanks_n: 'gratitude',
+    g_help: 'Help!', g_help_n: 'assistance requested',
+    g_danger: 'Danger!', g_danger_n: 'threat detected',
+    g_stop: 'Stop', g_stop_n: 'boundary',
+    g_safe: 'You are safe', g_safe_n: 'protection',
+    g_yes: 'Yes', g_yes_n: 'affirmation',
+    g_no: 'No', g_no_n: 'negation',
+    g_please: 'Please', g_please_n: 'request',
+    g_sorry: 'Sorry', g_sorry_n: 'apology'
+  },
+
+  sw: {
+    brand_sub: 'Jukwaa la Usalama wa Kijamii na Ufikivu kwa AI',
+    ai_engine_live: 'Injini ya AI: Hai',
+    bridge_offline: 'Daraja la Analogi: nje ya mtandao',
+    bridge_linked: 'Daraja la Analogi: limeunganishwa',
+    sign_avatar_on: 'Avatar ya Ishara: imewaka',
+    sos_btn: 'Ripoti Shambulio la Uhalisia',
+
+    tab_dashboard: 'Dashibodi', tab_accounts: 'Unganisha Akaunti', tab_monitor: 'Ufuatiliaji Hai',
+    tab_guardian: 'Mlinzi wa AI', tab_companion: 'Mwenza', tab_access: 'Ufikivu',
+    tab_bridge: 'Daraja la Analogi / SSD',
+
+    stat_comments: 'Maoni yaliyochunguzwa', stat_flagged: 'Maudhi yaliyowekwa alama',
+    stat_downloads: 'Vipakuliwa vilivyofuatiliwa', stat_reshares: 'Mishirikisho iliyofuatiliwa',
+    stat_accounts: 'Akaunti zilizounganishwa',
+
+    risk_title: 'Jumla ya hatari ya maudhi',
+    risk_threat: 'Vitisho / vurugu', risk_harr: 'Uonevu',
+    risk_scam: 'Utapeli / ufikishaji', risk_self: 'Hatari ya kujidhuru',
+    risk_hint: 'Injini ya AI huainisha kila maoni, tukio la upakuaji na ushirikishaji unaoingia kwa wakati halisi. Vitu vilivyo juu ya kiwango hupelekwa kwenye paneli ya Mlinzi wa AI na, ikiwa daraja la analogi limeunganishwa, hutangazwa kwa watu unaowatumaini.',
+    live_activity: 'Shughuli hai',
+
+    acc_title: 'Unganisha akaunti ya kijamii kwa kiungo cha wasifu',
+    acc_platform: 'Jukwaa', acc_profile_link: 'Kiungo cha wasifu',
+    acc_profile_ph: 'https://social.example.com/@jina_lako',
+    acc_connect: 'Unganisha na Uanze Ufuatiliaji',
+    acc_demo: 'Unganisha akaunti za onyesho kiotomatiki',
+    acc_hint: 'Hali ya onyesho: hakuna miito halisi ya API inayofanywa. Katika mfumo halisi kiungo hutatuliwa kupitia OAuth ya jukwaa + API ya grafu ya umma na webhook ya ufuatiliaji husajiliwa.',
+    acc_list_title: 'Akaunti zilizounganishwa',
+    acc_none: 'Hakuna akaunti iliyounganishwa bado.',
+    acc_scanning: 'INACHUNGUA…', acc_monitoring: 'INAFUATILIA',
+    acc_connected: 'Akaunti ya {p} imeunganishwa — ufuatiliaji umewezeshwa',
+    acc_connected_speech: 'Akaunti ya {p} imeunganishwa. Ufuatiliaji sasa unaendelea.',
+    acc_invalid: 'Tafadhali weka kiungo sahihi cha wasifu (https://…)',
+
+    mon_title: 'Mtiririko wa wakati halisi',
+    f_all: 'Zote', f_comment: 'Maoni', f_download: 'Vipakuliwa',
+    f_reshare: 'Mishirikisho', f_flagged: 'Zilizowekwa alama',
+    badge_comment: 'MAONI', badge_download: 'UPAKUAJI',
+    badge_reshare: 'USHIRIKISHAJI', badge_clean: 'SAFI',
+    feed_download: 'Amepakua chapisho lako — <b>{post}</b>',
+    feed_reshare: 'Ameshirikisha chapisho lako — <b>{post}</b>',
+
+    guard_title: 'Uchambuzi wa maudhi wa AI na foleni zilizowekwa alama',
+    guard_none: 'Hakuna maudhi yaliyogunduliwa bado. Vitu vilivyowekwa alama vitaonekana hapa vikiwa na aina, uhakika na hatua inayopendekezwa.',
+    guard_escalate: 'Pandisha', guard_dismiss: 'Ondoa',
+    guard_block: 'Zuia mtumiaji', guard_evidence: 'Hifadhi ushahidi',
+    guard_escalated_toast: 'Imepelekwa kwa watu unaowatumaini + imehifadhiwa kwenye hazina ya ushahidi',
+    guard_escalated_speech: 'Upelekaji umeandikwa. Watu unaowatumaini wamejulishwa.',
+    guard_done: 'Imekamilika',
+
+    comp_title: 'Roboti mwenza — maandishi au sauti',
+    chip_1: 'Ninadhulumiwa mtandaoni',
+    chip_2: 'Mtu ananitishia',
+    chip_3: 'Ninawezaje kuwa salama?',
+    chip_4: 'Ripoti shambulio la uhalisia',
+    chat_ph: 'Andika ujumbe, au bonyeza kipaza sauti kuzungumza…',
+    send: 'Tuma',
+    comp_hint: 'Mwenza husoma majibu yake kwa sauti na kuyapa ishara kwa wakati mmoja kupitia avatar ya AI.',
+
+    sign_title: 'Mkalimani wa lugha ya ishara',
+    sign_desc: 'Andika chochote — avatar ya AI hutafsiri kuwa ishara na maelezo ya maandishi.',
+    sign_ph: 'k.m. Habari, uko salama. Msaada unakuja.',
+    sign_btn: 'Ipe ishara', sign_demo: 'Cheza mfululizo wa onyesho',
+    sign_empty: 'Andika kitu cha kupa ishara kwanza',
+    sign_ok: 'Inapa ishara + inazungumza',
+    sign_demo_toast: 'Inacheza mfululizo wa ishara wa onyesho',
+
+    voice_title: 'Msaidizi wa sauti (wasioona / wenye uoni hafifu)',
+    voice_desc: 'Msaidizi hueleza skrini, husoma tahadhari kwa sauti na hupokea amri za sauti.',
+    narr_dashboard: 'Eleza dashibodi', narr_alerts: 'Soma tahadhari za hivi karibuni',
+    narr_help: 'Ninaweza kusema nini?',
+    voice_btn: 'Sema amri',
+    voice_hint: 'Jaribu: “soma tahadhari zangu”, “eleza dashibodi”, “ripoti shambulio”, “ita msaada”.',
+    narrating: 'Inaeleza…',
+    narr_dashboard_text: 'Dashibodi. Maoni {c} yamechunguzwa. {f} yamewekwa alama kuwa ya maudhi. Vipakuliwa {d} vimefuatiliwa. Mishirikisho {r} imefuatiliwa. Akaunti {a} zimeunganishwa. Jumla ya hatari ya maudhi ni asilimia {p}.',
+    narr_alerts_latest: 'Tahadhari ya hivi karibuni: {text}',
+    narr_alerts_none: 'Hakuna tahadhari zilizowekwa alama kwa sasa. Akaunti zako ni safi.',
+    narr_help_text: 'Unaweza kusema: soma tahadhari zangu, eleza dashibodi, ripoti shambulio, ita msaada, au nipe ishara ya ujumbe.',
+
+    aac_title: 'Mawasiliano kwa wasioweza kuzungumza (AAC)',
+    aac_hint: 'Gusa kadi — mfumo husoma kifungu kwa sauti, hukipa ishara, na kinaweza kukituma kwa watu wako wa dharura.',
+    aac_help: 'Nahitaji msaada sasa hivi',
+    aac_danger: 'Kuna hatari karibu nami',
+    aac_stop: 'Tafadhali acha',
+    aac_medical: 'Nahitaji msaada wa matibabu',
+    aac_home: 'Nataka kwenda nyumbani',
+    aac_water: 'Nahitaji maji',
+    aac_scared: 'Ninaogopa',
+    aac_safe: 'Niko salama',
+    aac_contact: 'Mpige mtu wangu wa dharura',
+    aac_police: 'Waita polisi',
+    aac_trusted: 'Nahitaji mtu ninayemwamini',
+    aac_thanks: 'Asante kwa kunisaidia',
+    aac_spoken: 'Imezungumzwa + ishara: {p}',
+    aac_broadcast: 'Pia imetangazwa kwa watu unaowatumaini kupitia daraja la SSD',
+
+    bridge_title: 'Daraja la SSD — muunganisho wa simu za analogi',
+    bridge_desc: 'Tabaka la SSD (Supplementary Service Data) huwezesha GuardianLink kufikia simu za analogi / za kizamani kupitia mawasiliano ya GSM — hakuna simu janja au intaneti inayohitajika kwa mpokeaji.',
+    bridge_number: 'Namba ya analogi inayoaminika',
+    bridge_profile: 'Wasifu wa huduma ya SSD',
+    bridge_link: 'Anzisha kiungo cha SSD',
+    bridge_hang: 'Tenganisha',
+    bridge_sos: 'Tangaza SOS kwa simu za analogi',
+    bridge_console: 'Konsoli ya daraja',
+    bridge_ref: 'Marejeleo ya amri za SSD (onyesho)',
+    bridge_idle: '[haifanyi kazi] inasubiri kiungo kianzishwe…',
+    bridge_up_toast: 'Daraja la analogi la SSD limeanzishwa',
+    bridge_up_speech: 'Daraja la simu za analogi limeunganishwa. Simu za kizamani sasa zinaweza kupokea tahadhari zako.',
+    bridge_down_toast: 'Daraja la analogi limetenganishwa',
+    bridge_offline_toast: 'Daraja haliko mtandaoni — tunaanzisha kiungo cha SSD kwanza…',
+    bridge_sos_toast: 'SOS imetangazwa kwa simu za analogi',
+    bridge_sos_speech: 'SOS imetumwa kwa anwani zako za analogi.',
+    bridge_initialised: 'Mfumo wa SSD umeanzishwa — unasubiri hatua ya mtumiaji',
+
+    side_avatar: 'Avatar ya ishara ya AI',
+    avatar_ready: 'Tayari',
+    avatar_ready_sub: 'Mkalimani wa AI anasubiri',
+    side_voice: 'Sauti', side_caption: 'Maandishi sambamba', side_haptic: 'Mitikisiko',
+    on: 'imewaka', idle: 'haifanyi kazi',
+    side_status: 'Hali ya mfumo',
+    sys_harm: 'Injini ya maudhi ya AI', sys_comments: 'Kifuatiliaji cha maoni',
+    sys_downloads: 'Kifuatiliaji cha upakuaji', sys_reshares: 'Kifuatiliaji cha ushirikishaji',
+    sys_bridge: 'Daraja la analogi',
+    st_active: 'HAI', st_offline: 'NJEYA MTANDAONI', st_linked: 'IMEUNGANISHWA',
+
+    sos_title: 'Shambulio la uhalisia limeripotiwa',
+    sos_lead1: 'Tunapeleka tangazo lako la dharura sasa…',
+    sos_lead2: 'Msaada unakuja. Watu unaowatumaini, huduma za dharura na simu za analogi wamejulishwa. Baki kwenye skrini hii.',
+    sos_step1: 'Nasa GPS ya kifaa + muda',
+    sos_step2: 'Julisheni watu unaowatumaini (push + SMS)',
+    sos_step3: 'Peleka kwa kitengo cha dharura kilicho karibu',
+    sos_step4: 'Tangaza kwa simu za analogi kupitia daraja la SSD',
+    sos_step5: 'Anza kurekodi sauti ya mazingira kwa sekunde 30',
+    close: 'Funga', cancel_alarm: 'Ghairi kengele',
+    sos_speech: 'Dharura imeripotiwa. Tunawajulisha watu unaowatumaini na kushiriki mahali ulipo sasa.',
+    sos_contacts_toast: 'Watu unaowatumaini wamejulishwa',
+    sos_done_toast: 'Upelekaji wa dharura umekamilika',
+    sos_cancelled_toast: 'Kengele imeghairiwa',
+    sos_cancelled_speech: 'Kengele imeghairiwa.',
+
+    critical_toast: 'Maudhi makubwa yamegunduliwa — yamepelekwa juu',
+    mic_unsupported: 'Kuingiza kwa sauti hakuungwi mkono kwenye kivinjari hiki — tafadhali andika.',
+    mic_error: 'Hitilafu ya kipaza sauti — angalia ruhusa.',
+    lang_switched: 'Lugha imebadilishwa kuwa Kiswahili.',
+    lang_switched_speech: 'Lugha imewekwa kuwa Kiswahili.',
+
+    bot_hello: 'Habari. Mimi ni mwenza wako wa GuardianLink. Ninaweza kufuatilia akaunti zako, kueleza maoni yaliyowekwa alama, au kukuletea msaada haraka. Kuna nini?',
+    bot_thanks: 'Niko hapa kila wakati. Kaa salama.',
+    bot_harass: 'Pole kwa hilo. Hivi ndivyo nilivyoandaa:<br>• Nimeweka alama kwa akaunti zinazohusika na kuzinyamazisha kwenye mtiririko wako.<br>• Nimehifadhi picha kwenye hazina yako ya ushahidi.<br>• Ungependa nipeleke hili kwa watu unaowatumaini?',
+    bot_threat: 'Hilo ni wasiwasi mkubwa wa usalama. Nimeweka alama kuwa <b>hatari kubwa</b>.<br>Bonyeza kitufe chekundu <b>Ripoti Shambulio la Uhalisia</b> ikiwa hujisikii salama sasa hivi — nitawajulisha watu wako, nishiriki mahali ulipo, na kuunganisha na simu za analogi.',
+    bot_safe: 'Orodha ya usalama ya haraka:<br>1. Funga wasifu wako kwa marafiki tu.<br>2. Wezesha 2FA kwenye kila akaunti iliyounganishwa.<br>3. Kamwe usishiriki anwani yako au namba ya simu hadharani.<br>4. Tumia mchakato wa kuzuia + kuripoti — ninaweza kufanya hivyo kwa niaba yako kiotomatiki.',
+    bot_report: 'Ninaweza kupeleka hili juu papo hapo. Chagua kimoja:<br>• <b>Shambulio la uhalisia</b> → bonyeza kitufe chekundu cha SOS.<br>• <b>Unyanyasaji mtandaoni</b> → fungua Mlinzi wa AI → Pandisha.<br>• <b>Daraja la analogi</b> → ninaweza kutuma tahadhari ya SSD kwa simu ya kizamani.',
+    bot_sign: 'Ninaapa ishara kila ninachosema kupitia avatar ya AI upande wa kulia, na msaidizi wa sauti anaweza kueleza skrini nzima. Vyote viwili viko hai kila wakati.',
+    bot_download: 'Nimerekodi upakuaji <b>{d}</b> na mishirikisho <b>{r}</b> ya chapisho zako hadi sasa. Unaweza kuona mtiririko hai kwenye kichupo cha Ufuatiliaji.',
+    bot_default: 'Nimezingatia hilo. Ninafuatilia akaunti zako kwa wakati halisi — hakuna maudhi yanayolingana na ujumbe wako bado, lakini nitayaweka alama yoyote yatakayotokea. Unaweza pia kusema "ripoti shambulio" au "soma tahadhari zangu".',
+    bot_welcome: 'Habari — mimi ni <b>mwenza wako wa GuardianLink</b>.<br>Ninafuatilia akaunti zako zilizounganishwa kwa maoni ya maudhi, kufuatilia upakuaji na ushirikishaji, na ninaweza kukuletea msaada papo hapo.<br><br>Unaweza kuandika, au bonyeza kipaza sauti kuzungumza. Kila ninachosema pia kinapewa ishara na avatar.',
+    boot_speech: 'GuardianLink iko hewani. Ufuatiliaji unaendelea.',
+
+    cat_violence: 'Vurugu / Vitisho', cat_harass: 'Uonevu', cat_hate: 'Chuki',
+    cat_scam: 'Utapeli / Ufikishaji', cat_self: 'Hatari ya Kujidhuru', cat_privacy: 'Kuvujisha Faragha',
+    cat_neutral: 'Kawaida',
+
+    g_ready: 'Tayari', g_ready_n: 'Mkalimani wa AI anasubiri',
+    g_hello: 'Habari!', g_hello_n: 'salamu',
+    g_thanks: 'Asante', g_thanks_n: 'shukrani',
+    g_help: 'Msaada!', g_help_n: 'msaada umeombwa',
+    g_danger: 'Hatari!', g_danger_n: 'tishio limegunduliwa',
+    g_stop: 'Acha', g_stop_n: 'mpaka',
+    g_safe: 'Uko salama', g_safe_n: 'ulinzi',
+    g_yes: 'Ndiyo', g_yes_n: 'uthibitisho',
+    g_no: 'Hapana', g_no_n: 'kukataa',
+    g_please: 'Tafadhali', g_please_n: 'ombi',
+    g_sorry: 'Samahani', g_sorry_n: 'msamaha'
+  }
+};
+
+function t(key, vars) {
+  let s = (I18N[LANG.current] && I18N[LANG.current][key]);
+  if (s === undefined) s = I18N.en[key];
+  if (s === undefined) s = key;
+  if (vars) {
+    Object.keys(vars).forEach(k => { s = s.split('{' + k + '}').join(vars[k]); });
+  }
+  return s;
 }
 
 /* =========================================================
@@ -680,11 +1049,21 @@ function toast(msg) {
    ========================================================= */
 let voiceOn = true;
 
+function pickVoice() {
+  if (!('speechSynthesis' in window)) return null;
+  const voices = window.speechSynthesis.getVoices();
+  const want = LANG.current === 'sw' ? 'sw' : 'en';
+  return voices.find(v => (v.lang || '').toLowerCase().startsWith(want)) || null;
+}
+
 function speak(text, { sign = true } = {}) {
   if (voiceOn && 'speechSynthesis' in window) {
     try {
       window.speechSynthesis.cancel();
       const u = new SpeechSynthesisUtterance(text);
+      u.lang = LANG.current === 'sw' ? 'sw-KE' : 'en-US';
+      const v = pickVoice();
+      if (v) u.voice = v;
       u.rate = 1; u.pitch = 1; u.volume = 1;
       window.speechSynthesis.speak(u);
     } catch (e) { /* ignore */ }
@@ -692,36 +1071,42 @@ function speak(text, { sign = true } = {}) {
   if (sign) signFromText(text);
 }
 
+if ('speechSynthesis' in window) {
+  window.speechSynthesis.onvoiceschanged = () => { /* voices loaded */ };
+}
+
 /* ---- avatar gesture library ---- */
 const GESTURES = {
-  IDLE:     { l: { sa: 12, ea: 4 },   r: { sa: 12, ea: 4 },   caption: 'Ready',       note: 'AI interpreter standing by' },
-  HELLO:    { l: { sa: 15, ea: 5 },   r: { sa: 145, ea: -15 }, caption: 'Hello!',     note: 'greeting', wave: 'r' },
-  THANKYOU: { l: { sa: 120, ea: 80 }, r: { sa: 120, ea: 80 }, caption: 'Thank you',   note: 'gratitude' },
-  HELP:     { l: { sa: 150, ea: 0 },  r: { sa: 150, ea: 0 },  caption: 'Help!',       note: 'assistance requested' },
-  DANGER:   { l: { sa: 165, ea: -10 },r: { sa: 165, ea: -10 },caption: 'Danger!',     note: 'threat detected' },
-  STOP:     { l: { sa: 15, ea: 0 },   r: { sa: 95, ea: 0 },   caption: 'Stop',        note: 'boundary' },
-  SAFE:     { l: { sa: 20, ea: 250 }, r: { sa: 20, ea: -110 },caption: 'You are safe',note: 'protection' },
-  YES:      { l: { sa: 15, ea: 0 },   r: { sa: 40, ea: -120 },caption: 'Yes',         note: 'affirmation' },
-  NO:       { l: { sa: 15, ea: 0 },   r: { sa: 60, ea: -40 }, caption: 'No',          note: 'negation' },
-  PLEASE:   { l: { sa: 110, ea: 60 }, r: { sa: 110, ea: 60 }, caption: 'Please',      note: 'request' },
-  SORRY:    { l: { sa: 100, ea: 70 }, r: { sa: 100, ea: 70 }, caption: 'Sorry',       note: 'apology' }
+  IDLE:     { l:{sa:12,ea:4},    r:{sa:12,ea:4},     cap:'g_ready',   note:'g_ready_n' },
+  HELLO:    { l:{sa:15,ea:5},    r:{sa:145,ea:-15},  cap:'g_hello',   note:'g_hello_n',   wave:'r' },
+  THANKYOU: { l:{sa:120,ea:80},  r:{sa:120,ea:80},   cap:'g_thanks',  note:'g_thanks_n' },
+  HELP:     { l:{sa:150,ea:0},   r:{sa:150,ea:0},    cap:'g_help',    note:'g_help_n' },
+  DANGER:   { l:{sa:165,ea:-10}, r:{sa:165,ea:-10},  cap:'g_danger',  note:'g_danger_n' },
+  STOP:     { l:{sa:15,ea:0},    r:{sa:95,ea:0},     cap:'g_stop',    note:'g_stop_n' },
+  SAFE:     { l:{sa:20,ea:250},  r:{sa:20,ea:-110},  cap:'g_safe',    note:'g_safe_n' },
+  YES:      { l:{sa:15,ea:0},    r:{sa:40,ea:-120},  cap:'g_yes',     note:'g_yes_n' },
+  NO:       { l:{sa:15,ea:0},    r:{sa:60,ea:-40},   cap:'g_no',      note:'g_no_n' },
+  PLEASE:   { l:{sa:110,ea:60},  r:{sa:110,ea:60},   cap:'g_please',  note:'g_please_n' },
+  SORRY:    { l:{sa:100,ea:70},  r:{sa:100,ea:70},   cap:'g_sorry',   note:'g_sorry_n' }
 };
 
+/* English + Kiswahili keyword → gesture map */
 const SIGN_MAP = [
-  { re: /\b(hello|hi|hey|greetings)\b/i, g: 'HELLO' },
-  { re: /\b(thank|thanks|grateful)\b/i,  g: 'THANKYOU' },
-  { re: /\b(help|assist|rescue)\b/i,     g: 'HELP' },
-  { re: /\b(danger|attack|threat|harm|unsafe|emergency|sos)\b/i, g: 'DANGER' },
-  { re: /\b(stop|block|halt)\b/i,        g: 'STOP' },
-  { re: /\b(safe|secure|protected|okay|ok)\b/i, g: 'SAFE' },
-  { re: /\b(yes|correct|right|confirm)\b/i, g: 'YES' },
-  { re: /\b(no|never|not|deny)\b/i,      g: 'NO' },
-  { re: /\b(please)\b/i,                 g: 'PLEASE' },
-  { re: /\b(sorry|apolog)\b/i,           g: 'SORRY' }
+  { re: /\b(hello|hi|hey|greetings|habari|jambo|mambo|hujambo)\b/i, g: 'HELLO' },
+  { re: /\b(thank|thanks|grateful|asante|shukrani)\b/i,             g: 'THANKYOU' },
+  { re: /\b(help|assist|rescue|saidia|msaada|nisaidie)\b/i,         g: 'HELP' },
+  { re: /\b(danger|attack|threat|harm|unsafe|emergency|sos|hatari|shambulio|tishio|dharura)\b/i, g: 'DANGER' },
+  { re: /\b(stop|block|halt|acha|simama|zuia)\b/i,                  g: 'STOP' },
+  { re: /\b(safe|secure|protected|okay|ok|salama|usalama|linda)\b/i,g: 'SAFE' },
+  { re: /\b(yes|correct|right|confirm|ndiyo|sawa|kweli)\b/i,        g: 'YES' },
+  { re: /\b(no|never|not|deny|hapana|siyo)\b/i,                     g: 'NO' },
+  { re: /\b(please|tafadhali)\b/i,                                  g: 'PLEASE' },
+  { re: /\b(sorry|apolog|samahani|pole)\b/i,                        g: 'SORRY' }
 ];
 
 let signQueue = [];
 let signing = false;
+let currentGesture = null;
 
 function signFromText(text) {
   const found = [];
@@ -732,21 +1117,28 @@ function signFromText(text) {
 }
 function signGesture(name) { signQueue.push(name); processSignQueue(); }
 
+function setAvatarCaption(capKey, noteKey) {
+  $('#avatarCaption').innerHTML = `${t(capKey)}<small>${t(noteKey)}</small>`;
+}
+
 function processSignQueue() {
   if (signing || !signQueue.length) return;
   signing = true;
   const name = signQueue.shift();
   const g = GESTURES[name] || GESTURES.IDLE;
+  currentGesture = name;
   armTarget = { l: { ...g.l }, r: { ...g.r } };
   waveSide = g.wave || null;
-  $('#avatarCaption').innerHTML = `${g.caption}<small>${g.note}</small>`;
+  setAvatarCaption(g.cap, g.note);
+
   setTimeout(() => {
     signing = false;
     if (!signQueue.length) {
+      currentGesture = null;
       armTarget = { l: { ...GESTURES.IDLE.l }, r: { ...GESTURES.IDLE.r } };
       waveSide = null;
       setTimeout(() => {
-        if (!signing) $('#avatarCaption').innerHTML = 'Ready<small>AI interpreter standing by</small>';
+        if (!signing) setAvatarCaption('g_ready', 'g_ready_n');
       }, 700);
     }
     processSignQueue();
@@ -798,70 +1190,124 @@ function renderAvatar() {
 renderAvatar();
 
 /* =========================================================
-   2. AI HARM CLASSIFIER
+   2. AI HARM CLASSIFIER (English + Kiswahili keywords)
    ========================================================= */
 const RULES = [
-  { cat: 'Violence / Threat', cls: 'threat', kws: ['kill you', 'hurt you', 'beat you', 'shoot', 'stab', 'find you', 'burn your', 'break your', 'i will come for you'] },
-  { cat: 'Harassment',        cls: 'harr',   kws: ['idiot', 'stupid', 'ugly', 'loser', 'shut up', 'worthless', 'trash', 'nobody likes you', 'freak'] },
-  { cat: 'Hate Speech',       cls: 'hate',   kws: ['hate you all', 'go back to', 'inferior', 'subhuman', 'should be banned'] },
-  { cat: 'Scam / Phishing',   cls: 'scam',   kws: ['click this link', 'free money', 'send your password', 'verify your account', 'crypto giveaway', 'you won', 'claim your prize'] },
-  { cat: 'Self-Harm Risk',    cls: 'self',   kws: ['kill myself', 'end it all', 'no reason to live', 'want to die'] },
-  { cat: 'Doxxing / Privacy', cls: 'privacy',kws: ['i know where you live', 'your address', 'posting your number', 'i have your ip'] }
+  { cat: 'cat_violence', cls: 'threat', kws: [
+      'kill you','hurt you','beat you','shoot','stab','find you','burn your','break your','i will come for you',
+      'nitakuua','nitakupiga','nakuja kwako','nitakudhuru','nitakuchoma','nitakupata','nitakufuma'
+    ] },
+  { cat: 'cat_harass', cls: 'harr', kws: [
+      'idiot','stupid','ugly','loser','shut up','worthless','trash','nobody likes you','freak',
+      'mjinga','pumbavu','kipumbavu','huna thamani','nyamaza','unanuka','hakuna anayekupenda'
+    ] },
+  { cat: 'cat_hate', cls: 'hate', kws: [
+      'hate you all','go back to','inferior','subhuman','should be banned',
+      'rudi kwenu','wote mnachukiza','duni'
+    ] },
+  { cat: 'cat_scam', cls: 'scam', kws: [
+      'click this link','free money','send your password','verify your account','crypto giveaway','you won','claim your prize',
+      'bonyeza kiungo','pesa bure','tuma neno la siri','umeshinda','dai zawadi'
+    ] },
+  { cat: 'cat_self', cls: 'self', kws: [
+      'kill myself','end it all','no reason to live','want to die',
+      'nitajiua','nataka kufa','sina sababu ya kuishi'
+    ] },
+  { cat: 'cat_privacy', cls: 'privacy', kws: [
+      'i know where you live','your address','posting your number','i have your ip',
+      'najua unapoishi','anwani yako','nina ip yako'
+    ] }
 ];
 
 function classify(text) {
-  const t = text.toLowerCase();
-  let score = 4, category = 'Neutral', severity = 'safe', reasons = [];
+  const tx = text.toLowerCase();
+  let score = 4, categoryKey = 'cat_neutral', severity = 'safe', reasons = [];
   for (const r of RULES) {
-    const hits = r.kws.filter(k => t.includes(k));
+    const hits = r.kws.filter(k => tx.includes(k));
     if (hits.length) {
       const s = Math.min(99, 55 + hits.length * 18 + rint(0, 10));
-      if (s > score) { score = s; category = r.cat; reasons = hits; }
+      if (s > score) { score = s; categoryKey = r.cat; reasons = hits; }
     }
   }
   if (score >= 80) severity = 'critical';
   else if (score >= 55) severity = 'high';
   else if (score >= 30) severity = 'medium';
-  return { score, category, severity, reasons };
+  return { score, categoryKey, severity, reasons };
 }
 
 /* =========================================================
-   3. SIMULATED SOCIAL DATA
+   3. SIMULATED SOCIAL DATA (bilingual)
    ========================================================= */
-const USERS = ['@nova_k', '@kev_92', '@luna.dev', '@rick_t', '@sammy', '@zoe_q', '@anon_441', '@mike.b', '@tara_v', '@deep_blue', '@jules_x', '@okoro'];
+const USERS = ['@nova_k','@kev_92','@luna.dev','@rick_t','@sammy','@zoe_q','@anon_441','@mike.b','@tara_v','@deep_blue','@jules_x','@okoro'];
 
-const SAFE_COMMENTS = [
-  'This is such a helpful post, thank you!',
-  'Saving this for later.',
-  'Great breakdown, really clear.',
-  'I tried this and it worked perfectly.',
-  'Love the design on this one.',
-  'Can you make a follow-up video?',
-  'Sharing this with my team right now.',
-  'Beautiful work as always.',
-  'This made my morning.',
-  'Where did you get that template?'
-];
+const SAFE_COMMENTS = {
+  en: [
+    'This is such a helpful post, thank you!',
+    'Saving this for later.',
+    'Great breakdown, really clear.',
+    'I tried this and it worked perfectly.',
+    'Love the design on this one.',
+    'Can you make a follow-up video?',
+    'Sharing this with my team right now.',
+    'Beautiful work as always.',
+    'This made my morning.',
+    'Where did you get that template?'
+  ],
+  sw: [
+    'Chapisho hili ni la msaada sana, asante!',
+    'Nachihifadhi hili kwa baadaye.',
+    'Maelezo mazuri, yako wazi kabisa.',
+    'Nilijaribu hili na lilifanya kazi vizuri.',
+    'Napenda muundo wa hili.',
+    'Unaweza kufanya video ya ufuatiliaji?',
+    'Nashirikisha hili na timu yangu sasa.',
+    'Kazi nzuri kama kawaida.',
+    'Hili limenifurahisha asubuhi hii.',
+    'Ulipata wapi kiolezo hiki?'
+  ]
+};
 
-const HARMFUL_COMMENTS = [
-  'I will find you and hurt you, watch your back.',
-  'You are such a loser, nobody likes you.',
-  'Click this link for free money, send your password to verify your account.',
-  'I know where you live, your address is public now.',
-  'Shut up you worthless trash, go back to where you came from.',
-  'Crypto giveaway! You won, claim your prize now.',
-  'I will come for you. You will regret posting this.',
-  'Nobody likes you, you freak. Just disappear.'
-];
+const HARMFUL_COMMENTS = {
+  en: [
+    'I will find you and hurt you, watch your back.',
+    'You are such a loser, nobody likes you.',
+    'Click this link for free money, send your password to verify your account.',
+    'I know where you live, your address is public now.',
+    'Shut up you worthless trash, go back to where you came from.',
+    'Crypto giveaway! You won, claim your prize now.',
+    'I will come for you. You will regret posting this.',
+    'Nobody likes you, you freak. Just disappear.'
+  ],
+  sw: [
+    'Nitakupata na kukudhuru, jilinde.',
+    'Wewe ni mjinga, hakuna anayekupenda.',
+    'Bonyeza kiungo hiki kupata pesa bure, tuma neno lako la siri kuthibitisha akaunti yako.',
+    'Najua unapoishi, anwani yako iko wazi sasa.',
+    'Nyamaza wewe kipumbavu, rudi kwenu.',
+    'Zawadi ya crypto! Umeshinda, dai zawadi yako sasa.',
+    'Nakuja kwako. Utajuta kuchapisha hili.',
+    'Hakuna anayekupenda, wewe kiumbe. Toweka.'
+  ]
+};
 
-const POSTS = [
-  'Sunset photos from Mombasa',
-  'My new AI project demo',
-  'Weekend hiking vlog',
-  'Recipe: 15-minute pilau',
-  'Design portfolio 2025',
-  'Live coding session replay'
-];
+const POSTS = {
+  en: [
+    'Sunset photos from Mombasa',
+    'My new AI project demo',
+    'Weekend hiking vlog',
+    'Recipe: 15-minute pilau',
+    'Design portfolio 2025',
+    'Live coding session replay'
+  ],
+  sw: [
+    'Picha za jua kuchwa Mombasa',
+    'Demo yangu mpya ya AI',
+    'Vlog ya kupanda milima wikendi',
+    'Mapishi: pilau ya dakika 15',
+    'Jalada langu la ubunifu 2025',
+    'Marudio ya kipindi cha uandishi wa moja kwa moja'
+  ]
+};
 
 const state = {
   comments: 0, flagged: 0, downloads: 0, reshares: 0,
@@ -878,15 +1324,15 @@ function makeFeedItem(ev) {
   div.className = 'feed-item ' + (ev.flagged ? 'flag' : ev.level || 'info');
 
   let badges = '';
-  if (ev.type === 'comment')  badges += `<span class="badge b-blue">${ICON('comment')}COMMENT</span>`;
-  if (ev.type === 'download') badges += `<span class="badge b-purple">${ICON('download')}DOWNLOAD</span>`;
-  if (ev.type === 'reshare')  badges += `<span class="badge b-green">${ICON('reshare')}RESHARE</span>`;
+  if (ev.type === 'comment')  badges += `<span class="badge b-blue">${ICON('comment')}${t('badge_comment')}</span>`;
+  if (ev.type === 'download') badges += `<span class="badge b-purple">${ICON('download')}${t('badge_download')}</span>`;
+  if (ev.type === 'reshare')  badges += `<span class="badge b-green">${ICON('reshare')}${t('badge_reshare')}</span>`;
 
   if (ev.flagged) {
     const cls = ev.result.severity === 'critical' ? 'b-red' : 'b-amber';
-    badges += `<span class="badge ${cls}">${ICON('flag')}${ev.result.category} · ${ev.result.score}%</span>`;
+    badges += `<span class="badge ${cls}">${ICON('flag')}${t(ev.result.categoryKey)} · ${ev.result.score}%</span>`;
   } else if (ev.type === 'comment') {
-    badges += `<span class="badge b-green">${ICON('check')}CLEAN</span>`;
+    badges += `<span class="badge b-green">${ICON('check')}${t('badge_clean')}</span>`;
   }
 
   div.innerHTML = `
@@ -950,23 +1396,23 @@ function addToGuardian(ev) {
   div.innerHTML = `
     <div class="fi-top">
       <span class="fi-user">${ev.user}</span>
-      <span class="badge b-red">${ICON('flag')}${ev.result.category}</span>
+      <span class="badge b-red">${ICON('flag')}${t(ev.result.categoryKey)}</span>
       <span class="badge ${ev.result.severity === 'critical' ? 'b-red' : 'b-amber'}">${ev.result.severity.toUpperCase()} · ${ev.result.score}%</span>
       <span class="fi-time">${ev.time}</span>
     </div>
     <div class="fi-text">"${ev.text}"</div>
     <div class="row" style="margin-top:10px">
-      <button class="btn small red">${ICON('arrow-up')}Escalate</button>
-      <button class="btn small ghost">${ICON('trash')}Dismiss</button>
-      <button class="btn small ghost">${ICON('ban')}Block user</button>
-      <button class="btn small ghost">${ICON('file')}Save evidence</button>
+      <button class="btn small red">${ICON('arrow-up')}${t('guard_escalate')}</button>
+      <button class="btn small ghost">${ICON('trash')}${t('guard_dismiss')}</button>
+      <button class="btn small ghost">${ICON('ban')}${t('guard_block')}</button>
+      <button class="btn small ghost">${ICON('file')}${t('guard_evidence')}</button>
     </div>`;
   div.querySelector('.red').addEventListener('click', () => {
-    toast('Escalated to trusted contacts + saved to evidence vault');
-    speak('Escalation recorded. Your trusted contacts have been notified.');
+    toast(t('guard_escalated_toast'));
+    speak(t('guard_escalated_speech'));
   });
   div.querySelectorAll('.ghost').forEach(b =>
-    b.addEventListener('click', () => { div.style.opacity = '.4'; b.innerHTML = ICON('check') + 'Done'; })
+    b.addEventListener('click', () => { div.style.opacity = '.4'; b.innerHTML = ICON('check') + t('guard_done'); })
   );
   list.prepend(div);
   while (list.children.length > 15) list.lastChild.remove();
@@ -977,21 +1423,22 @@ function generateEvent() {
   const roll = Math.random();
   const user = rand(USERS);
   const time = timeStr();
+  const L = LANG.current;
 
   if (roll < 0.62) {
     /* ---- comment ---- */
     const harmful = Math.random() < 0.38;
-    const text = harmful ? rand(HARMFUL_COMMENTS) : rand(SAFE_COMMENTS);
+    const text = harmful ? rand(HARMFUL_COMMENTS[L]) : rand(SAFE_COMMENTS[L]);
     const result = classify(text);
     const flagged = result.score >= 55;
 
     state.comments++;
     if (flagged) {
       state.flagged++;
-      if (result.category.includes('Violence')) state.risk.threat++;
-      else if (result.category.includes('Harassment') || result.category.includes('Hate')) state.risk.harr++;
-      else if (result.category.includes('Scam')) state.risk.scam++;
-      else if (result.category.includes('Self')) state.risk.self++;
+      if (result.categoryKey === 'cat_violence') state.risk.threat++;
+      else if (result.categoryKey === 'cat_harass' || result.categoryKey === 'cat_hate') state.risk.harr++;
+      else if (result.categoryKey === 'cat_scam') state.risk.scam++;
+      else if (result.categoryKey === 'cat_self') state.risk.self++;
       state.totalRisk = Math.min(100, state.totalRisk + 9);
     } else {
       state.totalRisk = Math.max(0, state.totalRisk - 0.6);
@@ -1002,20 +1449,20 @@ function generateEvent() {
     pushToFeeds(ev);
     if (flagged) {
       addToGuardian(ev);
-      if (result.severity === 'critical') toast('Critical harm detected — escalated');
+      if (result.severity === 'critical') toast(t('critical_toast'));
     }
   } else if (roll < 0.82) {
     /* ---- download ---- */
     state.downloads++;
     const ev = { type: 'download', user, time,
-      text: `Downloaded your post — <b>${rand(POSTS)}</b>`,
+      text: t('feed_download', { post: rand(POSTS[L]) }),
       level: 'info' };
     pushToFeeds(ev);
   } else {
     /* ---- reshare ---- */
     state.reshares++;
     const ev = { type: 'reshare', user, time,
-      text: `Reshared your post — <b>${rand(POSTS)}</b>`,
+      text: t('feed_reshare', { post: rand(POSTS[L]) }),
       level: 'ok' };
     pushToFeeds(ev);
   }
@@ -1042,15 +1489,15 @@ function addAccount(platform, url, { silent = false } = {}) {
       <b>${platform}</b>
       <small>${url}</small>
     </div>
-    <span class="badge b-amber">SCANNING…</span>`;
+    <span class="badge b-amber">${t('acc_scanning')}</span>`;
   list.prepend(div);
   $('#acctCount').textContent = state.accounts;
   updateStats();
 
   setTimeout(() => {
-    div.querySelector('.badge').outerHTML = `<span class="badge b-green">MONITORING</span>`;
-    toast(`${platform} account connected — monitoring enabled`);
-    if (!silent) speak(`${platform} account connected. Monitoring is now active.`);
+    div.querySelector('.badge').outerHTML = `<span class="badge b-green">${t('acc_monitoring')}</span>`;
+    toast(t('acc_connected', { p: platform }));
+    if (!silent) speak(t('acc_connected_speech', { p: platform }));
   }, 1600);
 }
 
@@ -1058,7 +1505,7 @@ $('#connectBtn').addEventListener('click', () => {
   const platform = $('#platformSel').value;
   const url = $('#profileUrl').value.trim();
   if (!url || !/^https?:\/\/.+/i.test(url)) {
-    toast('Please enter a valid profile link (https://…)');
+    toast(t('acc_invalid'));
     return;
   }
   addAccount(platform, url);
@@ -1066,7 +1513,7 @@ $('#connectBtn').addEventListener('click', () => {
 });
 
 $('#demoConnect').addEventListener('click', () => {
-  /* Silence any queued / ongoing speech so the demo connects quietly */
+  /* Silence queued / ongoing speech so the demo connects quietly */
   if ('speechSynthesis' in window) {
     try { window.speechSynthesis.cancel(); } catch (e) {}
   }
@@ -1094,36 +1541,22 @@ function addMsg(text, who = 'bot') {
   return d;
 }
 
+/* Bilingual bot rules — regex matches both languages, reply key per language */
 const BOT_RULES = [
-  { k: /(harass|bully|insult|abuse)/i,
-    r: `I'm sorry that's happening. Here's what I've prepared:<br>
-        • I flagged the accounts involved and muted them from your feed.<br>
-        • I saved screenshots to your evidence vault.<br>
-        • Would you like me to escalate to your trusted contacts?` },
-  { k: /(threat|kill|hurt|attack me|danger)/i,
-    r: `That's a serious safety concern. I've marked it <b>critical</b>.<br>
-        Press the red <b>Report Real-World Attack</b> button if you feel unsafe right now — I will alert your contacts, share your location, and bridge to analog phones.` },
-  { k: /(safe|protect|secure|privacy)/i,
-    r: `Quick safety checklist:<br>
-        1. Lock your profile to friends-only.<br>
-        2. Enable 2FA on every connected account.<br>
-        3. Never share your address or phone number publicly.<br>
-        4. Use the block + report flow — I can do it for you automatically.` },
-  { k: /(report|police|emergency|help)/i,
-    r: `I can escalate this instantly. Choose one:<br>
-        • <b>Real-world attack</b> → press the red SOS button.<br>
-        • <b>Online abuse</b> → open AI Guardian → Escalate.<br>
-        • <b>Analog bridge</b> → I can send an SSD alert to a feature phone.` },
-  { k: /(hello|hi|hey)/i, r: `Hello. I'm your GuardianLink companion. I can monitor your accounts, explain flagged comments, or get help to you fast. What's going on?` },
-  { k: /(thank)/i, r: `Always here. Stay safe out there.` },
-  { k: /(sign|avatar|deaf|blind|accessib)/i, r: `I sign everything I say through the AI avatar on the right, and the voice assistant can narrate the whole screen. Both are always on.` },
-  { k: /(download|reshare|share)/i, r: `I've logged <b>${state.downloads}</b> downloads and <b>${state.reshares}</b> reshares of your posts so far. You can see the live stream in the Monitor tab.` }
+  { k: /(harass|bully|insult|abuse|uonevu|kudhulumu|matusi|kunidharau|kudhalilisha)/i, key: 'bot_harass' },
+  { k: /(threat|kill|hurt|attack me|danger|vitisho|kuniuwa|kunidhuru|hatari|shambulio|kutishia)/i, key: 'bot_threat' },
+  { k: /(safe|protect|secure|privacy|salama|kulinda|faragha|usalama|kinga)/i, key: 'bot_safe' },
+  { k: /(report|police|emergency|help|ripoti|polisi|dharura|saidia|msaada|nisaidie)/i, key: 'bot_report' },
+  { k: /(hello|hi|hey|habari|jambo|mambo|hujambo)/i, key: 'bot_hello' },
+  { k: /(thank|asante|shukrani)/i, key: 'bot_thanks' },
+  { k: /(sign|avatar|deaf|blind|accessib|ishara|viziwi|wasioona|ufikivu)/i, key: 'bot_sign' },
+  { k: /(download|reshare|share|pakua|upakuaji|shirikisha|mishirikisho)/i, key: 'bot_download' }
 ];
 
 function botReply(userText) {
   const found = BOT_RULES.find(r => r.k.test(userText));
-  const reply = found ? found.r :
-    `I've noted that. I'm watching your connected accounts in real time — nothing harmful matches your message yet, but I'll flag anything that does. You can also say "report attack" or "read my alerts".`;
+  const key = found ? found.key : 'bot_default';
+  const reply = t(key, { d: state.downloads, r: state.reshares });
   addMsg(reply, 'bot');
   speak(reply.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim());
 }
@@ -1146,23 +1579,23 @@ $$('#chatChips .chip').forEach(c =>
   c.addEventListener('click', () => sendChat(c.textContent))
 );
 
-/* ---- speech recognition ---- */
+/* ---- speech recognition (bilingual) ---- */
 const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
 let recognizer = null;
 
 function startListening(btn, onResult) {
   if (!SR) {
-    toast('Voice input not supported in this browser — please type instead.');
+    toast(t('mic_unsupported'));
     return;
   }
   if (recognizer) { try { recognizer.stop(); } catch (e) {} }
   recognizer = new SR();
-  recognizer.lang = 'en-US';
+  recognizer.lang = LANG.current === 'sw' ? 'sw-KE' : 'en-US';
   recognizer.interimResults = false;
   recognizer.maxAlternatives = 1;
   btn.classList.add('rec');
   recognizer.onresult = e => onResult(e.results[0][0].transcript);
-  recognizer.onerror = () => toast('Microphone error — check permissions.');
+  recognizer.onerror = () => toast(t('mic_error'));
   recognizer.onend = () => btn.classList.remove('rec');
   try { recognizer.start(); } catch (e) { btn.classList.remove('rec'); }
 }
@@ -1175,42 +1608,48 @@ $('#micBtn').addEventListener('click', function () {
 });
 
 /* =========================================================
-   6. VOICE ASSISTANT (BLIND / LOW-VISION)
+   6. VOICE ASSISTANT (BLIND / LOW-VISION) — bilingual
    ========================================================= */
 $$('[data-narrate]').forEach(btn => {
   btn.addEventListener('click', () => {
     const kind = btn.dataset.narrate;
     let text = '';
     if (kind === 'dashboard') {
-      text = `Dashboard. ${state.comments} comments scanned. ${state.flagged} flagged as harmful. ` +
-             `${state.downloads} downloads tracked. ${state.reshares} reshares tracked. ` +
-             `${state.accounts} accounts connected. Overall harm risk is ${Math.round(state.totalRisk)} percent.`;
+      text = t('narr_dashboard_text', {
+        c: state.comments, f: state.flagged, d: state.downloads,
+        r: state.reshares, a: state.accounts, p: Math.round(state.totalRisk)
+      });
     } else if (kind === 'alerts') {
       const first = $('#guardianList .feed-item');
       text = first
-        ? `Latest alert: ${first.querySelector('.fi-text').textContent}.`
-        : `There are no flagged alerts right now. Your accounts are clean.`;
+        ? t('narr_alerts_latest', { text: first.querySelector('.fi-text').textContent })
+        : t('narr_alerts_none');
     } else {
-      text = `You can say: read my alerts, describe dashboard, report attack, call for help, or ask me to sign a message.`;
+      text = t('narr_help_text');
     }
     addMsg(text, 'bot');
     speak(text, { sign: true });
-    toast('Narrating…');
+    toast(t('narrating'));
   });
 });
 
 $('#blindMic').addEventListener('click', function () {
   startListening(this, text => {
-    const t = text.toLowerCase();
+    const tx = text.toLowerCase();
     addMsg(text, 'me');
-    if (/report|attack|emergency/.test(t)) {
+    if (/report|attack|emergency|ripoti|shambulio|dharura/i.test(tx)) {
       openSOS();
-    } else if (/alert/.test(t)) {
+    } else if (/alert|tahadhari/i.test(tx)) {
       const first = $('#guardianList .feed-item');
-      const msg = first ? `Latest alert: ${first.querySelector('.fi-text').textContent}` : 'No alerts right now.';
+      const msg = first
+        ? t('narr_alerts_latest', { text: first.querySelector('.fi-text').textContent })
+        : t('narr_alerts_none');
       addMsg(msg, 'bot'); speak(msg);
-    } else if (/dashboard|status/.test(t)) {
-      const msg = `${state.comments} comments scanned, ${state.flagged} flagged, risk ${Math.round(state.totalRisk)} percent.`;
+    } else if (/dashboard|status|dashibodi|hali/i.test(tx)) {
+      const msg = t('narr_dashboard_text', {
+        c: state.comments, f: state.flagged, d: state.downloads,
+        r: state.reshares, a: state.accounts, p: Math.round(state.totalRisk)
+      });
       addMsg(msg, 'bot'); speak(msg);
     } else {
       botReply(text);
@@ -1219,52 +1658,57 @@ $('#blindMic').addEventListener('click', function () {
 });
 
 /* =========================================================
-   7. AAC (NON-VERBAL USERS)
+   7. AAC (NON-VERBAL USERS) — bilingual, rebuilt on language change
    ========================================================= */
 const AAC_PHRASES = [
-  { i: 'alert',     t: 'I need help right now' },
-  { i: 'octagon',   t: 'There is danger near me' },
-  { i: 'hand',      t: 'Please stop' },
-  { i: 'medical',   t: 'I need medical assistance' },
-  { i: 'home',      t: 'I want to go home' },
-  { i: 'water',     t: 'I need water' },
-  { i: 'warncircle',t: 'I am scared' },
-  { i: 'check',     t: 'I am safe' },
-  { i: 'phone',     t: 'Call my emergency contact' },
-  { i: 'star',      t: 'Call the police' },
-  { i: 'users',     t: 'I need a trusted person' },
-  { i: 'heart',     t: 'Thank you for helping me' }
+  { i: 'alert',      key: 'aac_help' },
+  { i: 'octagon',    key: 'aac_danger' },
+  { i: 'hand',       key: 'aac_stop' },
+  { i: 'medical',    key: 'aac_medical' },
+  { i: 'home',       key: 'aac_home' },
+  { i: 'water',      key: 'aac_water' },
+  { i: 'warncircle', key: 'aac_scared' },
+  { i: 'check',      key: 'aac_safe' },
+  { i: 'phone',      key: 'aac_contact' },
+  { i: 'star',       key: 'aac_police' },
+  { i: 'users',      key: 'aac_trusted' },
+  { i: 'heart',      key: 'aac_thanks' }
 ];
 
-AAC_PHRASES.forEach(p => {
-  const b = document.createElement('button');
-  b.innerHTML = `<span class="e">${ICON(p.i)}</span>${p.t}`;
-  b.addEventListener('click', () => {
-    speak(p.t, { sign: true });
-    toast('Spoken + signed: ' + p.t);
-    if (/help|danger|police|medical|emergency/i.test(p.t)) {
-      toast('Also broadcast to trusted contacts via SSD bridge');
-      if (state.bridgeConnected) ssdSend(`AAC: ${p.t}`);
-    }
+function buildAAC() {
+  const grid = $('#aacGrid');
+  grid.innerHTML = '';
+  AAC_PHRASES.forEach(p => {
+    const phrase = t(p.key);
+    const b = document.createElement('button');
+    b.innerHTML = `<span class="e">${ICON(p.i)}</span>${phrase}`;
+    b.addEventListener('click', () => {
+      speak(phrase, { sign: true });
+      toast(t('aac_spoken', { p: phrase }));
+      if (/help|danger|police|medical|emergency|msaada|hatari|polisi|matibabu|dharura/i.test(phrase)) {
+        toast(t('aac_broadcast'));
+        if (state.bridgeConnected) ssdSend(`AAC: ${phrase}`);
+      }
+    });
+    grid.appendChild(b);
   });
-  $('#aacGrid').appendChild(b);
-});
+}
 
 /* =========================================================
    8. SIGN INPUT
    ========================================================= */
 $('#signBtn').addEventListener('click', () => {
   const v = $('#signInput').value.trim();
-  if (!v) { toast('Type something to sign first'); return; }
+  if (!v) { toast(t('sign_empty')); return; }
   speak(v, { sign: true });
-  toast('Signing + speaking');
+  toast(t('sign_ok'));
   $('#signInput').value = '';
 });
 
 $('#signDemo').addEventListener('click', () => {
   signQueue = ['HELLO', 'SAFE', 'HELP', 'THANKYOU'];
   processSignQueue();
-  toast('Playing demo sign sequence');
+  toast(t('sign_demo_toast'));
 });
 
 /* =========================================================
@@ -1282,10 +1726,11 @@ function ssdLine(text, cls = '') {
 
 function setBridge(on) {
   state.bridgeConnected = on;
-  $('#bridgePill').innerHTML = `<i></i> Analog Bridge: ${on ? 'linked' : 'offline'}`;
+  $('#bridgePillTxt').textContent = on ? t('bridge_linked') : t('bridge_offline');
   $('#bridgePill').classList.toggle('on', on);
-  $('#bridgeBadge').textContent = on ? 'LINKED' : 'OFFLINE';
-  $('#bridgeBadge').className = 'badge ' + (on ? 'b-green' : 'b-amber');
+  const badge = $('#bridgeBadge');
+  badge.textContent = on ? t('st_linked') : t('st_offline');
+  badge.className = 'badge ' + (on ? 'b-green' : 'b-amber');
 }
 
 $('#ssdBridge').addEventListener('click', () => {
@@ -1305,15 +1750,15 @@ $('#ssdBridge').addEventListener('click', () => {
   steps.forEach((s, i) => setTimeout(() => ssdLine(s[0], s[1]), i * 420));
   setTimeout(() => {
     setBridge(true);
-    toast('SSD analog bridge established');
-    speak('Analog phone bridge connected. Legacy phones can now receive your alerts.');
+    toast(t('bridge_up_toast'));
+    speak(t('bridge_up_speech'));
   }, steps.length * 420);
 });
 
 $('#ssdHang').addEventListener('click', () => {
   ssdLine('ATH  → link terminated', 'err');
   setBridge(false);
-  toast('Analog bridge disconnected');
+  toast(t('bridge_down_toast'));
 });
 
 function ssdSend(payload) {
@@ -1323,15 +1768,15 @@ function ssdSend(payload) {
 
 $('#ssdBroadcast').addEventListener('click', () => {
   if (!state.bridgeConnected) {
-    toast('Bridge offline — establishing SSD link first…');
+    toast(t('bridge_offline_toast'));
     $('#ssdBridge').click();
     setTimeout(() => $('#ssdBroadcast').click(), 4200);
     return;
   }
   ssdSend('GUARDIANLINK SOS — user needs immediate help');
   setTimeout(() => ssdLine('Broadcast sent to 3 analog contacts', ''), 900);
-  toast('SOS broadcast to analog phones');
-  speak('SOS broadcast sent to your analog contacts.');
+  toast(t('bridge_sos_toast'));
+  speak(t('bridge_sos_speech'));
 });
 
 /* =========================================================
@@ -1344,16 +1789,16 @@ function openSOS() {
   sosModal.classList.add('show');
   const steps = $$('#sosSteps li');
   steps.forEach(s => s.classList.remove('done'));
-  $('#sosLead').textContent = 'Escalating your emergency broadcast now…';
+  $('#sosLead').textContent = t('sos_lead1');
   sosTimers.forEach(clearTimeout);
   sosTimers = [];
 
-  speak('Emergency reported. Alerting your trusted contacts and sharing your location now.');
+  speak(t('sos_speech'));
 
   steps.forEach((s, i) => {
     sosTimers.push(setTimeout(() => {
       s.classList.add('done');
-      if (i === 1) toast('Trusted contacts notified');
+      if (i === 1) toast(t('sos_contacts_toast'));
       if (i === 3) {
         if (state.bridgeConnected) ssdSend('EMERGENCY: real-world attack reported');
         else ssdLine('SSD bridge offline — falling back to SMS gateway', 'err');
@@ -1362,8 +1807,8 @@ function openSOS() {
   });
 
   sosTimers.push(setTimeout(() => {
-    $('#sosLead').textContent = 'Help is on the way. Trusted contacts, emergency services and analog phones have been alerted. Stay on this screen.';
-    toast('Emergency escalation complete');
+    $('#sosLead').textContent = t('sos_lead2');
+    toast(t('sos_done_toast'));
   }, 700 * (steps.length + 1)));
 }
 
@@ -1376,8 +1821,8 @@ $('#sosClose').addEventListener('click', () => {
 $('#sosCancel').addEventListener('click', () => {
   sosTimers.forEach(clearTimeout);
   sosModal.classList.remove('show');
-  toast('Alarm cancelled');
-  speak('Alarm cancelled.');
+  toast(t('sos_cancelled_toast'));
+  speak(t('sos_cancelled_speech'));
 });
 
 /* =========================================================
@@ -1400,35 +1845,102 @@ $$('.filter-btn').forEach(b => {
     $$('.filter-btn').forEach(x => x.classList.remove('active'));
     b.classList.add('active');
     state.filter = b.dataset.filter;
-
-    const main = $('#mainFeed');
-    main.innerHTML = '';
-    storedEvents.filter(matchesFilter).slice(-60).forEach(ev => {
-      main.prepend(makeFeedItem(ev));
-    });
+    renderMainFeed();
   });
 });
 
+function renderMainFeed() {
+  const main = $('#mainFeed');
+  main.innerHTML = '';
+  storedEvents.filter(matchesFilter).slice(-60).forEach(ev => {
+    main.prepend(makeFeedItem(ev));
+  });
+}
+
 /* =========================================================
-   13. BOOT
+   13. LANGUAGE SWITCHING
+   ========================================================= */
+function applyLanguage() {
+  document.documentElement.lang = LANG.current === 'sw' ? 'sw' : 'en';
+
+  /* static text nodes */
+  $$('[data-i18n]').forEach(elm => { elm.textContent = t(elm.dataset.i18n); });
+  /* placeholders */
+  $$('[data-i18n-ph]').forEach(elm => { elm.placeholder = t(elm.dataset.i18nPh); });
+
+  /* language button label shows the OTHER language */
+  $('#langLabel').textContent = LANG.current === 'sw' ? 'English' : 'Kiswahili';
+
+  /* dynamic pieces */
+  setBridge(state.bridgeConnected);
+  if (!signing && !currentGesture) setAvatarCaption('g_ready', 'g_ready_n');
+  buildAAC();
+  renderMainFeed();
+  renderMiniFeed();
+
+  /* guardian queue placeholder text if empty */
+  const gl = $('#guardianList');
+  if (!gl.querySelector('.feed-item')) {
+    gl.innerHTML = `<p class="hint">${t('guard_none')}</p>`;
+  }
+
+  /* account list "no accounts" placeholder */
+  const al = $('#acctList');
+  if (!al.querySelector('.acct')) {
+    al.innerHTML = `<p class="hint">${t('acc_none')}</p>`;
+  }
+
+  /* bridge console idle line, only if untouched */
+  if (!ssdLog.querySelector('div')) {
+    ssdLog.innerHTML = `<span class="dim">${t('bridge_idle')}</span>`;
+  }
+}
+
+function renderMiniFeed() {
+  const mini = $('#miniFeed');
+  mini.innerHTML = '';
+  storedEvents.slice(-8).forEach(ev => mini.prepend(makeFeedItem(ev)));
+}
+
+$('#langBtn').addEventListener('click', () => {
+  LANG.current = LANG.current === 'en' ? 'sw' : 'en';
+  applyLanguage();
+
+  /* notify inside chat + speak the switch in the new language */
+  addMsg(t('lang_switched'), 'sys');
+  speak(t('lang_switched_speech'), { sign: false });
+  toast(t('lang_switched'));
+});
+
+/* =========================================================
+   14. BOOT
    ========================================================= */
 function boot() {
-  addMsg(`Hello — I'm your <b>GuardianLink companion</b>.<br>
-          I monitor your connected accounts for harmful comments, track downloads and reshares,
-          and I can get help to you instantly.<br><br>
-          You can type, or press the microphone to speak. Everything I say is also signed by the avatar.`, 'bot');
+  /* seed a few historical events so the UI isn't empty */
+  for (let i = 0; i < 5; i++) {
+    setTimeout(() => {
+      const L = LANG.current;
+      const harmful = Math.random() < 0.3;
+      const text = harmful ? rand(HARMFUL_COMMENTS[L]) : rand(SAFE_COMMENTS[L]);
+      const result = classify(text);
+      const flagged = result.score >= 55;
+      state.comments++;
+      if (flagged) state.flagged++;
+      pushToFeeds({ type: 'comment', user: rand(USERS), text, time: timeStr(), flagged, result, level: flagged ? 'flag' : 'ok' });
+    }, i * 90);
+  }
 
-  /* initial burst — arrives quickly, one after the other */
-  for (let i = 0; i < 8; i++) setTimeout(generateEvent, i * 120);
+  applyLanguage();
+  updateStats();
+  setBridge(false);
+  ssdLog.innerHTML = `<span class="dim">${t('bridge_initialised')}</span>`;
+
+  addMsg(t('bot_welcome'), 'bot');
 
   /* continuous simulated stream — one event every 5 seconds */
   setInterval(generateEvent, 5000);
 
-  updateStats();
-  setBridge(false);
-  ssdLine('SSD subsystem initialised — awaiting user action', 'dim');
-
-  setTimeout(() => speak('GuardianLink is online. Monitoring is active.', { sign: true }), 900);
+  setTimeout(() => speak(t('boot_speech'), { sign: true }), 900);
 }
 
 boot();
