@@ -1,0 +1,1437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>GuardianLink — AI Social Safety &amp; Accessibility Companion</title>
+<style>
+  :root{
+    --bg:#f7f9fc;
+    --panel:#ffffff;
+    --panel2:#f3f6fc;
+    --line:#e3e9f4;
+    --line-strong:#cfd8e8;
+    --txt:#0f172a;
+    --muted:#64748b;
+    --accent:#2563eb;
+    --green:#16a34a;
+    --amber:#d97706;
+    --red:#dc2626;
+    --purple:#7c3aed;
+    --radius:16px;
+    --shadow:0 1px 2px rgba(15,23,42,.04), 0 10px 28px rgba(15,23,42,.07);
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0; font-family:"Segoe UI",system-ui,-apple-system,Roboto,Ubuntu,sans-serif;
+    background:var(--bg); color:var(--txt); min-height:100vh;
+  }
+  ::-webkit-scrollbar{width:9px;height:9px}
+  ::-webkit-scrollbar-thumb{background:#cbd5e1;border-radius:9px}
+  ::-webkit-scrollbar-track{background:transparent}
+
+  /* ---------- ICONS ---------- */
+  .ic{
+    width:16px;height:16px;flex:0 0 auto;vertical-align:-3px;
+    fill:none;stroke:currentColor;stroke-width:1.9;
+    stroke-linecap:round;stroke-linejoin:round;
+  }
+  .ic.lg{width:20px;height:20px}
+  .ic.sm{width:13px;height:13px}
+
+  .wrap{max-width:1440px;margin:0 auto;padding:16px}
+
+  /* ---------- TOP BAR ---------- */
+  .topbar{
+    display:flex;align-items:center;gap:16px;flex-wrap:wrap;
+    background:var(--panel);
+    border:1px solid var(--line); border-radius:var(--radius); padding:12px 16px;
+    box-shadow:var(--shadow); position:sticky; top:8px; z-index:40;
+  }
+  .brand{display:flex;align-items:center;gap:12px}
+  .logo{
+    width:44px;height:44px;border-radius:12px;display:grid;place-items:center;
+    background:linear-gradient(135deg,var(--accent),var(--purple)); color:#fff;
+    box-shadow:0 6px 16px rgba(37,99,235,.28);
+  }
+  .logo svg{width:23px;height:23px;fill:none;stroke:#fff;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+  .brand h1{font-size:17px;margin:0;letter-spacing:.3px}
+  .brand p{margin:0;font-size:11.5px;color:var(--muted)}
+  .topright{margin-left:auto;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+
+  .pill{
+    display:inline-flex;align-items:center;gap:7px;font-size:12px;color:var(--muted);
+    background:var(--panel2);border:1px solid var(--line);padding:6px 12px;border-radius:999px;
+    font-weight:600;
+  }
+  .pill i{width:8px;height:8px;border-radius:50%;background:#94a3b8;display:inline-block}
+  .pill.live i{background:var(--green);box-shadow:0 0 0 3px rgba(22,163,74,.16);animation:pulse 1.4s infinite}
+  .pill.on i{background:var(--green);box-shadow:0 0 0 3px rgba(22,163,74,.16)}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+
+  .sos{
+    display:inline-flex;align-items:center;gap:8px;
+    background:linear-gradient(135deg,#ef4444,#b91c1c); color:#fff; border:none; cursor:pointer;
+    padding:11px 18px; border-radius:12px; font-weight:800; font-size:13px; letter-spacing:.3px;
+    box-shadow:0 0 0 0 rgba(220,38,38,.5); animation:sosPulse 2.4s infinite;
+    transition:transform .15s;
+  }
+  @keyframes sosPulse{0%{box-shadow:0 0 0 0 rgba(220,38,38,.45)}70%{box-shadow:0 0 0 14px rgba(220,38,38,0)}100%{box-shadow:0 0 0 0 rgba(220,38,38,0)}}
+  .sos:active{transform:scale(.97)}
+  .sos .ic{width:17px;height:17px;stroke-width:2}
+
+  /* ---------- TABS ---------- */
+  .tabs{display:flex;gap:8px;overflow-x:auto;padding:14px 2px 4px;scrollbar-width:none}
+  .tabs::-webkit-scrollbar{display:none}
+  .tab{
+    display:inline-flex;align-items:center;gap:7px;white-space:nowrap;
+    background:var(--panel);border:1px solid var(--line);color:var(--muted);
+    padding:9px 16px;border-radius:999px;cursor:pointer;font-size:13px;font-weight:600;transition:.18s;
+  }
+  .tab .ic{width:15px;height:15px;stroke-width:1.9}
+  .tab:hover{color:var(--txt);border-color:var(--line-strong)}
+  .tab.active{background:#eaf1ff;color:#1d4ed8;border-color:#bfd4ff;box-shadow:0 4px 14px rgba(37,99,235,.12)}
+
+  /* ---------- LAYOUT ---------- */
+  .layout{display:grid;grid-template-columns:1fr 340px;gap:16px;margin-top:14px;align-items:start}
+  @media (max-width:1080px){.layout{grid-template-columns:1fr}}
+
+  .view{display:none;animation:fade .28s ease}
+  .view.active{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+  .card{
+    background:var(--panel);
+    border:1px solid var(--line);border-radius:var(--radius);padding:16px;
+    box-shadow:var(--shadow);
+  }
+  .card h3{
+    display:flex;align-items:center;gap:8px;
+    margin:0 0 12px;font-size:13.5px;letter-spacing:.4px;text-transform:uppercase;color:var(--muted);
+  }
+  .card h3 .ic{color:var(--accent)}
+  .card h2{margin:0 0 6px;font-size:16px}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media (max-width:820px){.grid2{grid-template-columns:1fr}}
+
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:14px}
+  .stat{
+    background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;
+    box-shadow:var(--shadow);
+  }
+  .stat span{display:block;font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.6px;font-weight:600}
+  .stat b{font-size:26px;display:block;margin-top:6px;letter-spacing:.5px;color:var(--txt)}
+  .stat b.red{color:var(--red)} .stat b.green{color:var(--green)} .stat b.amber{color:var(--amber)}
+
+  /* ---------- FEED ---------- */
+  .feed{display:flex;flex-direction:column;gap:9px;max-height:520px;overflow-y:auto;padding-right:4px}
+  .feed.mini{max-height:290px}
+  .feed-item{
+    background:var(--panel);border:1px solid var(--line);border-left:3px solid #cbd5e1;
+    border-radius:12px;padding:10px 12px;font-size:13px;animation:slideIn .3s ease;
+  }
+  @keyframes slideIn{from{opacity:0;transform:translateX(-8px)}to{opacity:1;transform:none}}
+  .feed-item.flag{border-left-color:var(--red);background:linear-gradient(90deg,#fff5f5,#fff 55%)}
+  .feed-item.warn{border-left-color:var(--amber);background:linear-gradient(90deg,#fffbeb,#fff 55%)}
+  .feed-item.info{border-left-color:var(--accent)}
+  .feed-item.ok{border-left-color:var(--green)}
+  .fi-top{display:flex;align-items:center;gap:8px;margin-bottom:5px;flex-wrap:wrap}
+  .fi-user{font-weight:700;color:#1e293b;font-size:12.5px}
+  .fi-time{margin-left:auto;font-size:11px;color:var(--muted)}
+  .fi-text{color:#334155;line-height:1.5}
+  .fi-text b{color:#0f172a}
+  .badge{
+    display:inline-flex;align-items:center;gap:5px;
+    font-size:10.5px;padding:3px 9px;border-radius:999px;font-weight:700;letter-spacing:.4px;
+  }
+  .badge .ic{width:11px;height:11px;stroke-width:2.2}
+  .b-red{background:#fee2e2;color:#b91c1c;border:1px solid #fecaca}
+  .b-amber{background:#fef3c7;color:#b45309;border:1px solid #fde68a}
+  .b-green{background:#dcfce7;color:#15803d;border:1px solid #bbf7d0}
+  .b-blue{background:#dbeafe;color:#1d4ed8;border:1px solid #bfdbfe}
+  .b-purple{background:#ede9fe;color:#6d28d9;border:1px solid #ddd6fe}
+
+  /* ---------- FORMS / BUTTONS ---------- */
+  input,select,textarea{
+    width:100%;background:#fff;border:1px solid var(--line-strong);color:var(--txt);
+    border-radius:11px;padding:11px 13px;font-size:13.5px;font-family:inherit;outline:none;transition:.18s;
+  }
+  input::placeholder{color:#9aa8bd}
+  input:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(37,99,235,.13)}
+  label{display:block;font-size:11.5px;color:var(--muted);margin:10px 0 6px;text-transform:uppercase;letter-spacing:.6px;font-weight:600}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:7px;
+    background:linear-gradient(135deg,var(--accent),#1d4ed8);color:#fff;border:none;border-radius:11px;
+    padding:11px 18px;font-size:13.5px;font-weight:700;cursor:pointer;transition:.18s;letter-spacing:.2px;
+    box-shadow:0 4px 12px rgba(37,99,235,.22);
+  }
+  .btn:hover{filter:brightness(1.06)}
+  .btn:active{transform:scale(.98)}
+  .btn .ic{width:15px;height:15px}
+  .btn.ghost{background:#fff;border:1px solid var(--line-strong);color:#334155;box-shadow:none}
+  .btn.ghost:hover{border-color:#a9b8d0;background:#f8fafc}
+  .btn.green{background:linear-gradient(135deg,#22c55e,#15803d);box-shadow:0 4px 12px rgba(22,163,74,.24)}
+  .btn.red{background:linear-gradient(135deg,#ef4444,#b91c1c);box-shadow:0 4px 12px rgba(220,38,38,.24)}
+  .btn.purple{background:linear-gradient(135deg,var(--purple),#5b21b6);box-shadow:0 4px 12px rgba(124,58,237,.24)}
+  .btn.small{padding:7px 12px;font-size:12px;border-radius:9px}
+  .btn.small .ic{width:13px;height:13px}
+  .btn.filter-btn.active{background:#eaf1ff;border-color:#bfd4ff;color:#1d4ed8}
+  .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  .row > *{flex:1 1 auto}
+  .row .btn{flex:0 0 auto}
+
+  /* ---------- ACCOUNTS ---------- */
+  .acct{
+    display:flex;align-items:center;gap:12px;background:var(--panel);border:1px solid var(--line);
+    border-radius:12px;padding:12px;margin-bottom:9px;animation:slideIn .3s;
+  }
+  .acct .ico{
+    width:40px;height:40px;border-radius:11px;display:grid;place-items:center;
+    background:#eef4ff;border:1px solid #dbe6ff;color:#1d4ed8;
+  }
+  .acct .ico .ic{width:20px;height:20px}
+  .acct .meta{flex:1;min-width:0}
+  .acct .meta b{font-size:13.5px;display:block}
+  .acct .meta small{color:var(--muted);font-size:11.5px;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+  /* ---------- RING GAUGE ---------- */
+  .ringwrap{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+  .ring{
+    --p:0;
+    width:140px;height:140px;border-radius:50%;display:grid;place-items:center;position:relative;
+    background:conic-gradient(from 180deg, var(--red) calc(var(--p)*1%), #e6ecf7 0);
+    transition:background .6s ease;flex:0 0 auto;
+  }
+  .ring::after{
+    content:"";position:absolute;inset:13px;border-radius:50%;background:#fff;
+    border:1px solid var(--line);
+  }
+  .ring span{position:relative;z-index:2;font-size:27px;font-weight:800;letter-spacing:.5px}
+
+  /* ---------- CHAT ---------- */
+  .chatbox{display:flex;flex-direction:column;height:420px}
+  .chatlog{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:10px;padding:6px 4px 6px 0}
+  .msg{max-width:82%;padding:10px 14px;border-radius:14px;font-size:13.5px;line-height:1.55;animation:slideIn .25s}
+  .msg.bot{background:#f1f5ff;border:1px solid #dbe4f8;align-self:flex-start;border-bottom-left-radius:4px;color:#1e293b}
+  .msg.me{background:linear-gradient(135deg,#2563eb,#3b82f6);align-self:flex-end;border-bottom-right-radius:4px;color:#fff}
+  .msg.sys{align-self:center;background:transparent;border:1px dashed var(--line-strong);color:var(--muted);font-size:11.5px;padding:6px 12px}
+  .chips{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+  .chip{
+    background:#fff;border:1px solid var(--line-strong);color:#475569;font-size:12px;
+    padding:7px 13px;border-radius:999px;cursor:pointer;transition:.18s;font-weight:600;
+  }
+  .chip:hover{border-color:var(--accent);color:#1d4ed8;background:#f5f9ff}
+  .mic{
+    width:46px;height:46px;border-radius:50%;border:none;cursor:pointer;flex:0 0 auto;
+    display:grid;place-items:center;
+    background:linear-gradient(135deg,var(--purple),#5b21b6);color:#fff;transition:.18s;
+    box-shadow:0 4px 12px rgba(124,58,237,.26);
+  }
+  .mic .ic{width:19px;height:19px}
+  .mic.rec{animation:sosPulse 1.4s infinite;background:linear-gradient(135deg,#ef4444,#b91c1c)}
+
+  /* ---------- AAC GRID ---------- */
+  .aac{display:grid;grid-template-columns:repeat(auto-fill,minmax(124px,1fr));gap:10px}
+  .aac button{
+    background:#fff;border:1px solid var(--line);border-radius:14px;
+    padding:16px 8px;cursor:pointer;color:#1e293b;font-size:12.5px;font-weight:600;transition:.18s;
+    display:flex;flex-direction:column;align-items:center;gap:9px;line-height:1.3;text-align:center;
+    box-shadow:0 1px 2px rgba(15,23,42,.03);
+  }
+  .aac button:hover{border-color:#bfd4ff;transform:translateY(-2px);box-shadow:0 8px 20px rgba(37,99,235,.12)}
+  .aac button .e{color:var(--accent);display:grid;place-items:center}
+  .aac button .e .ic{width:23px;height:23px;stroke-width:1.7}
+
+  /* ---------- AVATAR ---------- */
+  .avatar-card{position:sticky;top:96px}
+  #avatarSvg{width:100%;height:auto;display:block}
+  .limb{stroke:#2563eb;stroke-width:9;stroke-linecap:round;filter:drop-shadow(0 2px 3px rgba(37,99,235,.22))}
+  .hand{fill:#60a5fa}
+  .head{fill:#eef4ff;stroke:#2563eb;stroke-width:4}
+  .eye{fill:#1d4ed8}
+  .mouth{fill:none;stroke:#1d4ed8;stroke-width:3;stroke-linecap:round}
+  .shadow{fill:rgba(37,99,235,.10)}
+  .caption{
+    text-align:center;font-size:14px;font-weight:700;color:#0f172a;margin-top:8px;min-height:20px;
+    letter-spacing:.3px;
+  }
+  .caption small{display:block;color:var(--muted);font-weight:500;font-size:11px;letter-spacing:.4px;margin-top:3px}
+
+  /* ---------- LOG ---------- */
+  .log{
+    background:#f8fafc;border:1px solid var(--line);border-radius:12px;padding:12px;
+    font-family:ui-monospace,Consolas,monospace;font-size:11.8px;color:#0f766e;
+    height:210px;overflow-y:auto;line-height:1.7;
+  }
+  .log .err{color:#dc2626} .log .warn{color:#b45309} .log .dim{color:#94a3b8}
+
+  /* ---------- MODAL ---------- */
+  .modal{
+    position:fixed;inset:0;background:rgba(15,23,42,.45);backdrop-filter:blur(4px);
+    display:none;place-items:center;z-index:200;padding:20px;
+  }
+  .modal.show{display:grid}
+  .modal-card{
+    max-width:520px;width:100%;background:#fff;
+    border:1px solid #fecaca;border-top:4px solid var(--red);border-radius:20px;padding:24px;
+    box-shadow:0 30px 70px rgba(15,23,42,.24);animation:pop .3s ease;
+  }
+  @keyframes pop{from{transform:scale(.94);opacity:0}to{transform:scale(1);opacity:1}}
+  .modal-card h2{display:flex;align-items:center;gap:9px;margin:0 0 8px;font-size:19px;color:#b91c1c}
+  .modal-card h2 .ic{width:21px;height:21px;stroke-width:2.1}
+  .modal-card p{color:#475569;font-size:13px;line-height:1.6}
+  .steps{list-style:none;padding:0;margin:16px 0;display:flex;flex-direction:column;gap:9px}
+  .steps li{
+    display:flex;gap:10px;align-items:center;font-size:13px;color:#475569;
+    background:#f8fafc;border:1px solid var(--line);border-radius:11px;padding:10px 12px;transition:.3s;
+  }
+  .steps li.done{color:#15803d;border-color:#bbf7d0;background:#f0fdf4}
+  .steps li .dot{width:9px;height:9px;border-radius:50%;background:#cbd5e1;flex:0 0 auto;transition:.3s}
+  .steps li.done .dot{background:var(--green);box-shadow:0 0 0 3px rgba(22,163,74,.18)}
+
+  /* ---------- TOAST ---------- */
+  #toastWrap{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);z-index:300;display:flex;flex-direction:column;gap:8px;align-items:center}
+  .toast{
+    background:#fff;border:1px solid var(--line-strong);color:#1e293b;font-size:13px;font-weight:600;
+    padding:11px 20px;border-radius:999px;box-shadow:0 12px 30px rgba(15,23,42,.16);animation:toastIn .3s ease;
+  }
+  @keyframes toastIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+  .hint{font-size:11.5px;color:var(--muted);line-height:1.65}
+  .divider{height:1px;background:var(--line);margin:14px 0}
+  .sw{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:13px;padding:7px 0;color:#334155}
+  .sw .pill{padding:3px 10px}
+</style>
+</head>
+<body>
+
+<!-- ================= ICON SPRITE ================= -->
+<svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden">
+  <symbol id="i-dashboard" viewBox="0 0 24 24"><rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><path d="M10.5 13.5a4 4 0 0 0 5.7 0l2.8-2.8a4 4 0 0 0-5.7-5.7l-1.5 1.5"/><path d="M13.5 10.5a4 4 0 0 0-5.7 0l-2.8 2.8a4 4 0 0 0 5.7 5.7l1.5-1.5"/></symbol>
+  <symbol id="i-pulse" viewBox="0 0 24 24"><polyline points="3 12 7.5 12 10 5.5 14 18.5 16.5 12 21 12"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7.5 3v6c0 4.6-3.2 8-7.5 9.5C7.7 20 4.5 16.6 4.5 12V6z"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-8 8H8l-5 3V12a8 8 0 0 1 8-8h2a8 8 0 0 1 8 8z"/></symbol>
+  <symbol id="i-access" viewBox="0 0 24 24"><circle cx="12" cy="4.5" r="2"/><path d="M4.5 9h15"/><path d="M12 9v6"/><path d="M8 21l4-6 4 6"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3.5l9.5 17H2.5z"/><line x1="12" y1="9.5" x2="12" y2="14"/><circle cx="12" cy="17" r=".9"/></symbol>
+  <symbol id="i-octagon" viewBox="0 0 24 24"><polygon points="8 3 16 3 21 8 21 16 16 21 8 21 3 16 3 8"/><line x1="12" y1="7.5" x2="12" y2="13"/><circle cx="12" cy="16.4" r=".9"/></symbol>
+  <symbol id="i-warncircle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><line x1="12" y1="7.5" x2="12" y2="13"/><circle cx="12" cy="16.5" r=".9"/></symbol>
+  <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0"/><line x1="12" y1="17.5" x2="12" y2="21"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="M21 3L10.5 13.5"/><path d="M21 3l-6.5 18-4-8-8-4z"/></symbol>
+  <symbol id="i-comment" viewBox="0 0 24 24"><path d="M21 14a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v11"/><polyline points="7.5 10 12 14.5 16.5 10"/><path d="M4 19.5h16"/></symbol>
+  <symbol id="i-reshare" viewBox="0 0 24 24"><polyline points="16 2 20 6 16 10"/><path d="M4 12V9a3 3 0 0 1 3-3h13"/><polyline points="8 22 4 18 8 14"/><path d="M20 12v3a3 3 0 0 1-3 3H4"/></symbol>
+  <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4"/><path d="M5 4h12l-2.5 4.5L17 13H5"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><polyline points="8 12.5 11 15.5 16 9.5"/></symbol>
+  <symbol id="i-volume" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M17 8a5 5 0 0 1 0 8"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><polygon points="7 4 20 12 7 20"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><polygon points="13 2 4 14 11 14 10 22 20 10 13 10"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16"/><path d="M9 7V4h6v3"/><path d="M6 7l1 13h10l1-13"/></symbol>
+  <symbol id="i-ban" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><line x1="5.6" y1="18.4" x2="18.4" y2="5.6"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></symbol>
+  <symbol id="i-arrow-up" viewBox="0 0 24 24"><line x1="12" y1="20" x2="12" y2="5"/><polyline points="6 11 12 5 18 11"/></symbol>
+  <symbol id="i-megaphone" viewBox="0 0 24 24"><path d="M3 11v2a1 1 0 0 0 1 1h2l4 4V6L6 10H4a1 1 0 0 0-1 1z"/><path d="M14 8a5 5 0 0 1 0 8"/><path d="M17 5a9 9 0 0 1 0 14"/></symbol>
+  <symbol id="i-hand" viewBox="0 0 24 24"><path d="M8 13V5.5a1.5 1.5 0 0 1 3 0V11"/><path d="M11 11V4.5a1.5 1.5 0 0 1 3 0V11"/><path d="M14 11V6a1.5 1.5 0 0 1 3 0v7a6 6 0 0 1-6 6h-1a6 6 0 0 1-4.8-2.4L3.2 14A1.6 1.6 0 0 1 5.8 12L8 14.5"/></symbol>
+  <symbol id="i-medical" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v8"/><path d="M8 12h8"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7"/><path d="M6 10v10h12V10"/></symbol>
+  <symbol id="i-water" viewBox="0 0 24 24"><path d="M12 3s6 6.5 6 10.5a6 6 0 0 1-12 0C6 9.5 12 3 12 3z"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><polygon points="12 3 14.7 9.2 21.4 9.9 16.4 14.3 17.8 20.9 12 17.5 6.2 20.9 7.6 14.3 2.6 9.9 9.3 9.2"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 20a6 6 0 0 1 12 0"/><path d="M16 11a3 3 0 1 0 0-6"/><path d="M17.5 20a5.5 5.5 0 0 0-3-4.9"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-9a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 4.6-7 9-7 9z"/></symbol>
+  <!-- brands -->
+  <symbol id="i-facebook" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M13.5 21v-7h2.6l.4-3h-3V9.2c0-.9.3-1.5 1.6-1.5h1.5V5.1c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.4-4 4V11H7.5v3h2.7v7z"/></symbol>
+  <symbol id="i-xbrand" viewBox="0 0 24 24"><line x1="5" y1="5" x2="19" y2="19"/><line x1="19" y1="5" x2="5" y2="19"/></symbol>
+  <symbol id="i-instagram" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r="1"/></symbol>
+  <symbol id="i-tiktok" viewBox="0 0 24 24"><path d="M14 4v9.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 4c.3 2.6 2 4.3 4.5 4.5"/></symbol>
+  <symbol id="i-youtube" viewBox="0 0 24 24"><rect x="2.5" y="6" width="19" height="12" rx="4"/><polygon points="10 9.5 15.5 12 10 14.5"/></symbol>
+  <symbol id="i-whatsapp" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 8.5h1.6l.8 2-1 .7a5 5 0 0 0 2.4 2.4l.7-1 2 .8v1.6a1.2 1.2 0 0 1-1.3 1.2A7 7 0 0 1 7.8 9.8 1.2 1.2 0 0 1 9 8.5z"/></symbol>
+  <symbol id="i-linkedin" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="3"/><line x1="8" y1="10.5" x2="8" y2="17"/><circle cx="8" cy="7.5" r=".9"/><path d="M11.5 17v-4a2.3 2.3 0 0 1 4.6 0v4"/></symbol>
+</svg>
+
+<div class="wrap">
+
+  <!-- ================= TOP BAR ================= -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">
+        <svg viewBox="0 0 24 24"><path d="M12 3l7.5 3v6c0 4.6-3.2 8-7.5 9.5C7.7 20 4.5 16.6 4.5 12V6z"/><polyline points="9 12 11.2 14.2 15.5 9.8"/></svg>
+      </div>
+      <div>
+        <h1>GuardianLink</h1>
+        <p>AI Social Safety &amp; Accessibility Platform</p>
+      </div>
+    </div>
+    <div class="topright">
+      <span class="pill live"><i></i> AI Engine: Live</span>
+      <span class="pill" id="bridgePill"><i></i> Analog Bridge: offline</span>
+      <span class="pill on"><i></i> Sign Avatar: on</span>
+      <button class="sos" id="sosBtn">
+        <svg class="ic" viewBox="0 0 24 24"><use href="#i-alert"/></svg>
+        Report Real-World Attack
+      </button>
+    </div>
+  </header>
+
+  <!-- ================= TABS ================= -->
+  <nav class="tabs" id="tabs">
+    <button class="tab active" data-view="dashboard"><svg class="ic" viewBox="0 0 24 24"><use href="#i-dashboard"/></svg>Dashboard</button>
+    <button class="tab" data-view="accounts"><svg class="ic" viewBox="0 0 24 24"><use href="#i-link"/></svg>Connect Accounts</button>
+    <button class="tab" data-view="monitor"><svg class="ic" viewBox="0 0 24 24"><use href="#i-pulse"/></svg>Live Monitor</button>
+    <button class="tab" data-view="guardian"><svg class="ic" viewBox="0 0 24 24"><use href="#i-shield"/></svg>AI Guardian</button>
+    <button class="tab" data-view="companion"><svg class="ic" viewBox="0 0 24 24"><use href="#i-chat"/></svg>Companion</button>
+    <button class="tab" data-view="access"><svg class="ic" viewBox="0 0 24 24"><use href="#i-access"/></svg>Accessibility</button>
+    <button class="tab" data-view="bridge"><svg class="ic" viewBox="0 0 24 24"><use href="#i-phone"/></svg>Analog / SSD Bridge</button>
+  </nav>
+
+  <div class="layout">
+    <main class="content">
+
+      <!-- ============ DASHBOARD ============ -->
+      <section class="view active" id="view-dashboard">
+        <div class="cards">
+          <div class="stat"><span>Comments scanned</span><b id="statComments">0</b></div>
+          <div class="stat"><span>Harmful flagged</span><b id="statFlagged" class="red">0</b></div>
+          <div class="stat"><span>Downloads tracked</span><b id="statDownloads">0</b></div>
+          <div class="stat"><span>Reshares tracked</span><b id="statReshares">0</b></div>
+          <div class="stat"><span>Accounts linked</span><b id="statAccounts" class="green">0</b></div>
+        </div>
+
+        <div class="grid2">
+          <div class="card">
+            <h3><svg class="ic" viewBox="0 0 24 24"><use href="#i-shield"/></svg>Aggregate harm risk</h3>
+            <div class="ringwrap">
+              <div class="ring" id="riskRing"><span id="riskVal">0%</span></div>
+              <div style="flex:1;min-width:160px">
+                <div class="sw"><span>Threats / violence</span><b id="riskThreat" class="badge b-red">0</b></div>
+                <div class="sw"><span>Harassment</span><b id="riskHarr" class="badge b-amber">0</b></div>
+                <div class="sw"><span>Scam / phishing</span><b id="riskScam" class="badge b-blue">0</b></div>
+                <div class="sw"><span>Self-harm risk</span><b id="riskSelf" class="badge b-purple">0</b></div>
+              </div>
+            </div>
+            <div class="divider"></div>
+            <p class="hint">The AI engine classifies every incoming comment, download event and reshare in real time. Items above threshold are escalated to the <b>AI Guardian</b> panel and, if the analog bridge is connected, broadcast to your trusted contacts.</p>
+          </div>
+
+          <div class="card">
+            <h3><svg class="ic" viewBox="0 0 24 24"><use href="#i-pulse"/></svg>Live activity</h3>
+            <div class="feed mini" id="miniFeed"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ ACCOUNTS ============ -->
+      <section class="view" id="view-accounts">
+        <div class="card" style="margin-bottom:14px">
+          <h3><svg class="ic" viewBox="0 0 24 24"><use href="#i-link"/></svg>Connect a social account by profile link</h3>
+          <div class="row" style="margin-bottom:4px">
+            <div style="flex:0 0 190px">
+              <label style="margin-top:0">Platform</label>
+              <select id="platformSel">
+                <option value="Facebook">Facebook</option>
+                <option value="X / Twitter">X / Twitter</option>
+                <option value="Instagram">Instagram</option>
+                <option value="TikTok">TikTok</option>
+                <option value="YouTube">YouTube</option>
+                <option value="WhatsApp">WhatsApp</option>
+                <option value="LinkedIn">LinkedIn</option>
+              </select>
+            </div>
+            <div style="flex:1 1 260px">
+              <label style="margin-top:0">Profile link</label>
+              <input id="profileUrl" placeholder="https://social.example.com/@yourhandle" />
+            </div>
+          </div>
+          <div class="row" style="margin-top:14px">
+            <button class="btn" id="connectBtn">
+              <svg class="ic" viewBox="0 0 24 24"><use href="#i-link"/></svg>Connect &amp; Start Monitoring
+            </button>
+            <button class="btn ghost" id="demoConnect">
+              <svg class="ic" viewBox="0 0 24 24"><use href="#i-bolt"/></svg>Auto-connect demo accounts
+            </button>
+          </div>
+          <p class="hint" style="margin-top:12px">Demo mode: no real API calls are made. In production the link is resolved through the platform's OAuth + public-graph API and a monitoring webhook is registered.</p>
+        </div>
+
+        <div class="card">
+          <h3><svg class="ic" viewBox="0 0 24 24"><use href="#i-users"/></svg>Connected accounts <span class="badge b-blue" id="acctCount">0</span></h3>
+          <div id="acctList"><p class="hint">No accounts connected yet.</p></div>
+        </div>
+      </section>
+
+      <!-- ============ MONITOR ============ -->
+      <section class="view" id="view-monitor">
+        <div class="card">
+          <div class="row" style="margin-bottom:12px">
+            <h3 style="margin:0;flex:1"><svg class="ic" viewBox="0 0 24 24"><use href="#i-pulse"/></svg>Real-time stream</h3>
+            <button class="btn small ghost filter-btn active" data-filter="all">All</button>
+            <button class="btn small ghost filter-btn" data-filter="comment"><svg class="ic" viewBox="0 0 24 24"><use href="#i-comment"/></svg>Comments</button>
+            <button class="btn small ghost filter-btn" data-filter="download"><svg class="ic" viewBox="0 0 24 24"><use href="#i-download"/></svg>Downloads</button>
+            <button class="btn small ghost filter-btn" data-filter="reshare"><svg class="ic" viewBox="0 0 24 24"><use href="#i-reshare"/></svg>Reshares</button>
+            <button class="btn small ghost filter-btn" data-filter="flagged"><svg class="ic" viewBox="0 0 24 24"><use href="#i-flag"/></svg>Flagged</button>
+          </div>
+          <div class="feed" id="mainFeed"></div>
+        </div>
+      </section>
+
+      <!-- ============ GUARDIAN ============ -->
+      <section class="view" id="view-guardian">
+        <div class="card">
+          <h3><svg class="ic" viewBox="0 0 24 24"><use href="#i-shield"/></svg>AI harm interpretation &amp; flagged queue</h3>
+          <div id="guardianList"><p class="hint">No harmful content detected yet. Flagged items will appear here with category, confidence and recommended action.</p></div>
+        </div>
+      </section>
+
+      <!-- ============ COMPANION ============ -->
+      <section class="view" id="view-companion">
+        <div class="card chatbox">
+          <h3><svg class="ic" viewBox="0 0 24 24"><use href="#i-chat"/></svg>Companion chatbot — text or voice</h3>
+          <div class="chatlog" id="chatlog"></div>
+          <div class="chips" id="chatChips">
+            <span class="chip">I'm being harassed online</span>
+            <span class="chip">Someone is threatening me</span>
+            <span class="chip">How do I stay safe?</span>
+            <span class="chip">Report a real-world attack</span>
+          </div>
+          <div class="row" style="margin-top:6px">
+            <input id="chatInput" placeholder="Type a message, or press the mic to speak…" style="flex:1 1 200px" />
+            <button class="mic" id="micBtn" title="Voice input">
+              <svg class="ic" viewBox="0 0 24 24"><use href="#i-mic"/></svg>
+            </button>
+            <button class="btn" id="chatSend">
+              <svg class="ic" viewBox="0 0 24 24"><use href="#i-send"/></svg>Send
+            </button>
+          </div>
+          <p class="hint" style="margin-top:10px">The companion speaks its answers aloud and simultaneously signs them through the AI avatar.</p>
+        </div>
+      </section>
+
+      <!-- ============ ACCESSIBILITY ============ -->
+      <section class="view" id="view-access">
+        <div class="grid2" style="margin-bottom:14px">
+          <div class="card">
+            <h3><svg class="ic" viewBox="0 0 24 24"><use href="#i-hand"/></svg>Sign language interpreter</h3>
+            <p class="hint">Type anything — the AI avatar translates it into sign gestures and captions.</p>
+            <input id="signInput" placeholder="e.g. Hello, you are safe. Help is coming." style="margin-top:10px" />
+            <div class="row" style="margin-top:10px">
+              <button class="btn purple" id="signBtn">
+                <svg class="ic" viewBox="0 0 24 24"><use href="#i-hand"/></svg>Sign it
+              </button>
+              <button class="btn ghost small" id="signDemo">
+                <svg class="ic" viewBox="0 0 24 24"><use href="#i-play"/></svg>Play demo sequence
+              </button>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3><svg class="ic" viewBox="0 0 24 24"><use href="#i-volume"/></svg>Voice assistant (blind / low-vision)</h3>
+            <p class="hint">The assistant narrates the screen, reads alerts aloud and accepts spoken commands.</p>
+            <div class="row" style="margin-top:12px">
+              <button class="btn small ghost" data-narrate="dashboard"><svg class="ic" viewBox="0 0 24 24"><use href="#i-dashboard"/></svg>Describe dashboard</button>
+              <button class="btn small ghost" data-narrate="alerts"><svg class="ic" viewBox="0 0 24 24"><use href="#i-flag"/></svg>Read latest alerts</button>
+              <button class="btn small ghost" data-narrate="help"><svg class="ic" viewBox="0 0 24 24"><use href="#i-warncircle"/></svg>What can I say?</button>
+            </div>
+            <div class="divider"></div>
+            <button class="btn green" id="blindMic" style="width:100%">
+              <svg class="ic" viewBox="0 0 24 24"><use href="#i-mic"/></svg>Speak a command
+            </button>
+            <p class="hint" style="margin-top:10px">Try: “read my alerts”, “describe dashboard”, “report attack”, “call for help”.</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3><svg class="ic" viewBox="0 0 24 24"><use href="#i-access"/></svg>Non-verbal / speech-impaired communicator (AAC)</h3>
+          <p class="hint" style="margin-bottom:14px">Tap a card — the system speaks the phrase aloud, signs it, and can send it to your emergency contacts.</p>
+          <div class="aac" id="aacGrid"></div>
+        </div>
+      </section>
+
+      <!-- ============ BRIDGE ============ -->
+      <section class="view" id="view-bridge">
+        <div class="grid2">
+          <div class="card">
+            <h3><svg class="ic" viewBox="0 0 24 24"><use href="#i-phone"/></svg>SSD bridge — analog phone connectivity</h3>
+            <p class="hint">The SSD (Supplementary Service Data) layer lets GuardianLink reach legacy analog / feature phones over GSM signalling — no smartphone or internet required on the receiving end.</p>
+            <label>Trusted analog number</label>
+            <input id="analogNumber" value="+254 7XX XXX XXX" />
+            <label>SSD service profile</label>
+            <select id="ssdProfile">
+              <option>SSD-SAFETY-V1 (SMS + USSD fallback)</option>
+              <option>SSD-VOICE-BRIDGE (DTMF relay)</option>
+              <option>SSD-EMERGENCY (priority channel)</option>
+            </select>
+            <div class="row" style="margin-top:14px">
+              <button class="btn green" id="ssdBridge">
+                <svg class="ic" viewBox="0 0 24 24"><use href="#i-phone"/></svg>Establish SSD link
+              </button>
+              <button class="btn ghost small" id="ssdHang">
+                <svg class="ic" viewBox="0 0 24 24"><use href="#i-x"/></svg>Disconnect
+              </button>
+            </div>
+            <div class="divider"></div>
+            <button class="btn red" id="ssdBroadcast" style="width:100%">
+              <svg class="ic" viewBox="0 0 24 24"><use href="#i-megaphone"/></svg>Broadcast SOS to analog phones
+            </button>
+          </div>
+
+          <div class="card">
+            <h3><svg class="ic" viewBox="0 0 24 24"><use href="#i-file"/></svg>Bridge console</h3>
+            <div class="log" id="ssdLog"><span class="dim">[idle] awaiting link establishment…</span></div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:14px">
+          <h3><svg class="ic" viewBox="0 0 24 24"><use href="#i-file"/></svg>SSD command reference (demo)</h3>
+          <div class="log" style="height:auto;color:#1d4ed8">
+AT+CGDCONT=1,"IP","ssd.analog.gw"      <span class="dim">// set PDP context</span><br>
+ATD*99***1#                            <span class="dim">// dial SSD gateway</span><br>
+AT+SSD=1,"SOS","&lt;payload&gt;"          <span class="dim">// send SSD message</span><br>
+AT+SSD=2,"USSD","*123#"                <span class="dim">// USSD fallback channel</span><br>
+AT+DTMF=1,"1"                          <span class="dim">// DTMF relay for voice menus</span>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- ================= SIDEBAR ================= -->
+    <aside class="sidebar">
+      <div class="card avatar-card">
+        <h3><svg class="ic" viewBox="0 0 24 24"><use href="#i-access"/></svg>AI sign avatar</h3>
+        <svg id="avatarSvg" viewBox="0 0 200 230">
+          <ellipse class="shadow" cx="100" cy="212" rx="58" ry="9"/>
+          <line id="spine" class="limb" x1="100" y1="80" x2="100" y2="160"/>
+          <circle class="head" cx="100" cy="52" r="26"/>
+          <circle class="eye" cx="91" cy="49" r="3.2"/>
+          <circle class="eye" cx="109" cy="49" r="3.2"/>
+          <path class="mouth" d="M90 62 Q100 69 110 62"/>
+          <line id="lUp" class="limb"/><line id="lLo" class="limb"/><circle id="lHand" class="hand" r="7.5"/>
+          <line id="rUp" class="limb"/><line id="rLo" class="limb"/><circle id="rHand" class="hand" r="7.5"/>
+        </svg>
+        <div class="caption" id="avatarCaption">Ready<small>AI interpreter standing by</small></div>
+        <div class="divider"></div>
+        <div class="sw"><span>Voice output</span><span class="pill on"><i></i>on</span></div>
+        <div class="sw"><span>Caption sync</span><span class="pill on"><i></i>on</span></div>
+        <div class="sw"><span>Haptic relay</span><span class="pill"><i></i>idle</span></div>
+      </div>
+
+      <div class="card" style="margin-top:14px">
+        <h3><svg class="ic" viewBox="0 0 24 24"><use href="#i-pulse"/></svg>System status</h3>
+        <div class="sw"><span>AI harm engine</span><span class="badge b-green">ACTIVE</span></div>
+        <div class="sw"><span>Comment monitor</span><span class="badge b-green">ACTIVE</span></div>
+        <div class="sw"><span>Download tracker</span><span class="badge b-green">ACTIVE</span></div>
+        <div class="sw"><span>Reshare tracker</span><span class="badge b-green">ACTIVE</span></div>
+        <div class="sw"><span>Analog bridge</span><span class="badge b-amber" id="bridgeBadge">OFFLINE</span></div>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<!-- ================= SOS MODAL ================= -->
+<div class="modal" id="sosModal">
+  <div class="modal-card">
+    <h2><svg class="ic" viewBox="0 0 24 24"><use href="#i-alert"/></svg>Real-world attack reported</h2>
+    <p id="sosLead">Escalating your emergency broadcast now…</p>
+    <ul class="steps" id="sosSteps">
+      <li><span class="dot"></span> Capture device GPS + timestamp</li>
+      <li><span class="dot"></span> Notify trusted contacts (push + SMS)</li>
+      <li><span class="dot"></span> Relay to nearest response unit</li>
+      <li><span class="dot"></span> Broadcast to analog phones via SSD bridge</li>
+      <li><span class="dot"></span> Start 30-second ambient audio recording</li>
+    </ul>
+    <div class="row">
+      <button class="btn red" id="sosClose"><svg class="ic" viewBox="0 0 24 24"><use href="#i-x"/></svg>Close</button>
+      <button class="btn ghost" id="sosCancel"><svg class="ic" viewBox="0 0 24 24"><use href="#i-ban"/></svg>Cancel alarm</button>
+    </div>
+  </div>
+</div>
+
+<div id="toastWrap"></div>
+
+<script>
+/* =========================================================
+   GuardianLink — DEMO SCRIPT
+   All behaviour below is simulated for demonstration only.
+   ========================================================= */
+
+const $  = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const rand = arr => arr[Math.floor(Math.random() * arr.length)];
+const rint = (a, b) => Math.floor(Math.random() * (b - a + 1)) + a;
+const timeStr = () => new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+
+/* icon helper for dynamically generated markup */
+const ICON = (n, cls = '') =>
+  `<svg class="ic ${cls}" viewBox="0 0 24 24"><use href="#i-${n}"/></svg>`;
+
+/* ---------- toast ---------- */
+function toast(msg) {
+  const t = document.createElement('div');
+  t.className = 'toast';
+  t.textContent = msg;
+  $('#toastWrap').appendChild(t);
+  setTimeout(() => { t.style.opacity = '0'; t.style.transition = '.4s'; setTimeout(() => t.remove(), 400); }, 2600);
+}
+
+/* =========================================================
+   1. SPEECH (TTS) + SIGN LANGUAGE SYNC
+   ========================================================= */
+let voiceOn = true;
+
+function speak(text, { sign = true } = {}) {
+  if (voiceOn && 'speechSynthesis' in window) {
+    try {
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.rate = 1; u.pitch = 1; u.volume = 1;
+      window.speechSynthesis.speak(u);
+    } catch (e) { /* ignore */ }
+  }
+  if (sign) signFromText(text);
+}
+
+/* ---- avatar gesture library ---- */
+const GESTURES = {
+  IDLE:     { l: { sa: 12, ea: 4 },   r: { sa: 12, ea: 4 },   caption: 'Ready',       note: 'AI interpreter standing by' },
+  HELLO:    { l: { sa: 15, ea: 5 },   r: { sa: 145, ea: -15 }, caption: 'Hello!',     note: 'greeting', wave: 'r' },
+  THANKYOU: { l: { sa: 120, ea: 80 }, r: { sa: 120, ea: 80 }, caption: 'Thank you',   note: 'gratitude' },
+  HELP:     { l: { sa: 150, ea: 0 },  r: { sa: 150, ea: 0 },  caption: 'Help!',       note: 'assistance requested' },
+  DANGER:   { l: { sa: 165, ea: -10 },r: { sa: 165, ea: -10 },caption: 'Danger!',     note: 'threat detected' },
+  STOP:     { l: { sa: 15, ea: 0 },   r: { sa: 95, ea: 0 },   caption: 'Stop',        note: 'boundary' },
+  SAFE:     { l: { sa: 20, ea: 250 }, r: { sa: 20, ea: -110 },caption: 'You are safe',note: 'protection' },
+  YES:      { l: { sa: 15, ea: 0 },   r: { sa: 40, ea: -120 },caption: 'Yes',         note: 'affirmation' },
+  NO:       { l: { sa: 15, ea: 0 },   r: { sa: 60, ea: -40 }, caption: 'No',          note: 'negation' },
+  PLEASE:   { l: { sa: 110, ea: 60 }, r: { sa: 110, ea: 60 }, caption: 'Please',      note: 'request' },
+  SORRY:    { l: { sa: 100, ea: 70 }, r: { sa: 100, ea: 70 }, caption: 'Sorry',       note: 'apology' }
+};
+
+const SIGN_MAP = [
+  { re: /\b(hello|hi|hey|greetings)\b/i, g: 'HELLO' },
+  { re: /\b(thank|thanks|grateful)\b/i,  g: 'THANKYOU' },
+  { re: /\b(help|assist|rescue)\b/i,     g: 'HELP' },
+  { re: /\b(danger|attack|threat|harm|unsafe|emergency|sos)\b/i, g: 'DANGER' },
+  { re: /\b(stop|block|halt)\b/i,        g: 'STOP' },
+  { re: /\b(safe|secure|protected|okay|ok)\b/i, g: 'SAFE' },
+  { re: /\b(yes|correct|right|confirm)\b/i, g: 'YES' },
+  { re: /\b(no|never|not|deny)\b/i,      g: 'NO' },
+  { re: /\b(please)\b/i,                 g: 'PLEASE' },
+  { re: /\b(sorry|apolog)\b/i,           g: 'SORRY' }
+];
+
+let signQueue = [];
+let signing = false;
+
+function signFromText(text) {
+  const found = [];
+  SIGN_MAP.forEach(m => { if (m.re.test(text) && !found.includes(m.g)) found.push(m.g); });
+  if (!found.length) return;
+  signQueue.push(...found);
+  processSignQueue();
+}
+function signGesture(name) { signQueue.push(name); processSignQueue(); }
+
+function processSignQueue() {
+  if (signing || !signQueue.length) return;
+  signing = true;
+  const name = signQueue.shift();
+  const g = GESTURES[name] || GESTURES.IDLE;
+  armTarget = { l: { ...g.l }, r: { ...g.r } };
+  waveSide = g.wave || null;
+  $('#avatarCaption').innerHTML = `${g.caption}<small>${g.note}</small>`;
+  setTimeout(() => {
+    signing = false;
+    if (!signQueue.length) {
+      armTarget = { l: { ...GESTURES.IDLE.l }, r: { ...GESTURES.IDLE.r } };
+      waveSide = null;
+      setTimeout(() => {
+        if (!signing) $('#avatarCaption').innerHTML = 'Ready<small>AI interpreter standing by</small>';
+      }, 700);
+    }
+    processSignQueue();
+  }, 950);
+}
+
+/* ---- avatar rendering ---- */
+const SH = { l: { x: 88, y: 92 }, r: { x: 112, y: 92 } };
+const UPPER = 42, FORE = 40;
+let armState  = { l: { sa: 12, ea: 4 }, r: { sa: 12, ea: 4 } };
+let armTarget = { l: { sa: 12, ea: 4 }, r: { sa: 12, ea: 4 } };
+let waveSide = null;
+
+const el = {
+  lUp: $('#lUp'), lLo: $('#lLo'), lHand: $('#lHand'),
+  rUp: $('#rUp'), rLo: $('#rLo'), rHand: $('#rHand')
+};
+
+function poseArm(side) {
+  const st = armState[side];
+  const sign = side === 'l' ? -1 : 1;
+  let sa = st.sa;
+  if (waveSide === side) sa += Math.sin(performance.now() / 110) * 18;
+  const t1 = sa * Math.PI / 180;
+  const t2 = (sa + st.ea) * Math.PI / 180;
+  const sx = SH[side].x, sy = SH[side].y;
+  const ex = sx + sign * UPPER * Math.sin(t1);
+  const ey = sy + UPPER * Math.cos(t1);
+  const hx = ex + sign * FORE * Math.sin(t2);
+  const hy = ey + FORE * Math.cos(t2);
+  return { sx, sy, ex, ey, hx, hy };
+}
+
+function renderAvatar() {
+  for (const side of ['l', 'r']) {
+    for (const k of ['sa', 'ea']) {
+      armState[side][k] += (armTarget[side][k] - armState[side][k]) * 0.13;
+    }
+    const p = poseArm(side);
+    const up = el[side + 'Up'], lo = el[side + 'Lo'], hand = el[side + 'Hand'];
+    up.setAttribute('x1', p.sx); up.setAttribute('y1', p.sy);
+    up.setAttribute('x2', p.ex); up.setAttribute('y2', p.ey);
+    lo.setAttribute('x1', p.ex); lo.setAttribute('y1', p.ey);
+    lo.setAttribute('x2', p.hx); lo.setAttribute('y2', p.hy);
+    hand.setAttribute('cx', p.hx); hand.setAttribute('cy', p.hy);
+  }
+  requestAnimationFrame(renderAvatar);
+}
+renderAvatar();
+
+/* =========================================================
+   2. AI HARM CLASSIFIER
+   ========================================================= */
+const RULES = [
+  { cat: 'Violence / Threat', cls: 'threat', kws: ['kill you', 'hurt you', 'beat you', 'shoot', 'stab', 'find you', 'burn your', 'break your', 'i will come for you'] },
+  { cat: 'Harassment',        cls: 'harr',   kws: ['idiot', 'stupid', 'ugly', 'loser', 'shut up', 'worthless', 'trash', 'nobody likes you', 'freak'] },
+  { cat: 'Hate Speech',       cls: 'hate',   kws: ['hate you all', 'go back to', 'inferior', 'subhuman', 'should be banned'] },
+  { cat: 'Scam / Phishing',   cls: 'scam',   kws: ['click this link', 'free money', 'send your password', 'verify your account', 'crypto giveaway', 'you won', 'claim your prize'] },
+  { cat: 'Self-Harm Risk',    cls: 'self',   kws: ['kill myself', 'end it all', 'no reason to live', 'want to die'] },
+  { cat: 'Doxxing / Privacy', cls: 'privacy',kws: ['i know where you live', 'your address', 'posting your number', 'i have your ip'] }
+];
+
+function classify(text) {
+  const t = text.toLowerCase();
+  let score = 4, category = 'Neutral', severity = 'safe', reasons = [];
+  for (const r of RULES) {
+    const hits = r.kws.filter(k => t.includes(k));
+    if (hits.length) {
+      const s = Math.min(99, 55 + hits.length * 18 + rint(0, 10));
+      if (s > score) { score = s; category = r.cat; reasons = hits; }
+    }
+  }
+  if (score >= 80) severity = 'critical';
+  else if (score >= 55) severity = 'high';
+  else if (score >= 30) severity = 'medium';
+  return { score, category, severity, reasons };
+}
+
+/* =========================================================
+   3. SIMULATED SOCIAL DATA
+   ========================================================= */
+const USERS = ['@nova_k', '@kev_92', '@luna.dev', '@rick_t', '@sammy', '@zoe_q', '@anon_441', '@mike.b', '@tara_v', '@deep_blue', '@jules_x', '@okoro'];
+
+const SAFE_COMMENTS = [
+  'This is such a helpful post, thank you!',
+  'Saving this for later.',
+  'Great breakdown, really clear.',
+  'I tried this and it worked perfectly.',
+  'Love the design on this one.',
+  'Can you make a follow-up video?',
+  'Sharing this with my team right now.',
+  'Beautiful work as always.',
+  'This made my morning.',
+  'Where did you get that template?'
+];
+
+const HARMFUL_COMMENTS = [
+  'I will find you and hurt you, watch your back.',
+  'You are such a loser, nobody likes you.',
+  'Click this link for free money, send your password to verify your account.',
+  'I know where you live, your address is public now.',
+  'Shut up you worthless trash, go back to where you came from.',
+  'Crypto giveaway! You won, claim your prize now.',
+  'I will come for you. You will regret posting this.',
+  'Nobody likes you, you freak. Just disappear.'
+];
+
+const POSTS = [
+  'Sunset photos from Mombasa',
+  'My new AI project demo',
+  'Weekend hiking vlog',
+  'Recipe: 15-minute pilau',
+  'Design portfolio 2025',
+  'Live coding session replay'
+];
+
+const state = {
+  comments: 0, flagged: 0, downloads: 0, reshares: 0,
+  accounts: 0,
+  risk: { threat: 0, harr: 0, scam: 0, self: 0 },
+  totalRisk: 0,
+  filter: 'all',
+  bridgeConnected: false
+};
+
+/* ---------- feed rendering ---------- */
+function makeFeedItem(ev) {
+  const div = document.createElement('div');
+  div.className = 'feed-item ' + (ev.flagged ? 'flag' : ev.level || 'info');
+
+  let badges = '';
+  if (ev.type === 'comment')  badges += `<span class="badge b-blue">${ICON('comment')}COMMENT</span>`;
+  if (ev.type === 'download') badges += `<span class="badge b-purple">${ICON('download')}DOWNLOAD</span>`;
+  if (ev.type === 'reshare')  badges += `<span class="badge b-green">${ICON('reshare')}RESHARE</span>`;
+
+  if (ev.flagged) {
+    const cls = ev.result.severity === 'critical' ? 'b-red' : 'b-amber';
+    badges += `<span class="badge ${cls}">${ICON('flag')}${ev.result.category} · ${ev.result.score}%</span>`;
+  } else if (ev.type === 'comment') {
+    badges += `<span class="badge b-green">${ICON('check')}CLEAN</span>`;
+  }
+
+  div.innerHTML = `
+    <div class="fi-top">
+      <span class="fi-user">${ev.user}</span>
+      ${badges}
+      <span class="fi-time">${ev.time}</span>
+    </div>
+    <div class="fi-text">${ev.text}</div>`;
+  return div;
+}
+
+/* ---------- event storage + filter ---------- */
+const storedEvents = [];
+
+function matchesFilter(ev) {
+  if (state.filter === 'all') return true;
+  if (state.filter === 'flagged') return !!ev.flagged;
+  return ev.type === state.filter;
+}
+
+function pushToFeeds(ev) {
+  storedEvents.push(ev);
+  if (storedEvents.length > 200) storedEvents.shift();
+
+  const mini = $('#miniFeed');
+  mini.prepend(makeFeedItem(ev));
+  while (mini.children.length > 8) mini.lastChild.remove();
+
+  if (matchesFilter(ev)) {
+    const main = $('#mainFeed');
+    main.prepend(makeFeedItem(ev));
+    while (main.children.length > 60) main.lastChild.remove();
+  }
+}
+
+/* ---------- stats + risk gauge ---------- */
+function updateStats() {
+  $('#statComments').textContent = state.comments;
+  $('#statFlagged').textContent = state.flagged;
+  $('#statDownloads').textContent = state.downloads;
+  $('#statReshares').textContent = state.reshares;
+  $('#statAccounts').textContent = state.accounts;
+
+  const p = Math.min(100, Math.round(state.totalRisk));
+  $('#riskRing').style.setProperty('--p', p);
+  $('#riskVal').textContent = p + '%';
+  $('#riskThreat').textContent = state.risk.threat;
+  $('#riskHarr').textContent = state.risk.harr;
+  $('#riskScam').textContent = state.risk.scam;
+  $('#riskSelf').textContent = state.risk.self;
+}
+
+/* ---------- guardian queue ---------- */
+function addToGuardian(ev) {
+  const list = $('#guardianList');
+  if (list.querySelector('.hint')) list.innerHTML = '';
+  const div = document.createElement('div');
+  div.className = 'feed-item flag';
+  div.style.marginBottom = '10px';
+  div.innerHTML = `
+    <div class="fi-top">
+      <span class="fi-user">${ev.user}</span>
+      <span class="badge b-red">${ICON('flag')}${ev.result.category}</span>
+      <span class="badge ${ev.result.severity === 'critical' ? 'b-red' : 'b-amber'}">${ev.result.severity.toUpperCase()} · ${ev.result.score}%</span>
+      <span class="fi-time">${ev.time}</span>
+    </div>
+    <div class="fi-text">"${ev.text}"</div>
+    <div class="row" style="margin-top:10px">
+      <button class="btn small red">${ICON('arrow-up')}Escalate</button>
+      <button class="btn small ghost">${ICON('trash')}Dismiss</button>
+      <button class="btn small ghost">${ICON('ban')}Block user</button>
+      <button class="btn small ghost">${ICON('file')}Save evidence</button>
+    </div>`;
+  div.querySelector('.red').addEventListener('click', () => {
+    toast('Escalated to trusted contacts + saved to evidence vault');
+    speak('Escalation recorded. Your trusted contacts have been notified.');
+  });
+  div.querySelectorAll('.ghost').forEach(b =>
+    b.addEventListener('click', () => { div.style.opacity = '.4'; b.innerHTML = ICON('check') + 'Done'; })
+  );
+  list.prepend(div);
+  while (list.children.length > 15) list.lastChild.remove();
+}
+
+/* ---------- event generator ---------- */
+function generateEvent() {
+  const roll = Math.random();
+  const user = rand(USERS);
+  const time = timeStr();
+
+  if (roll < 0.62) {
+    /* ---- comment ---- */
+    const harmful = Math.random() < 0.38;
+    const text = harmful ? rand(HARMFUL_COMMENTS) : rand(SAFE_COMMENTS);
+    const result = classify(text);
+    const flagged = result.score >= 55;
+
+    state.comments++;
+    if (flagged) {
+      state.flagged++;
+      if (result.category.includes('Violence')) state.risk.threat++;
+      else if (result.category.includes('Harassment') || result.category.includes('Hate')) state.risk.harr++;
+      else if (result.category.includes('Scam')) state.risk.scam++;
+      else if (result.category.includes('Self')) state.risk.self++;
+      state.totalRisk = Math.min(100, state.totalRisk + 9);
+    } else {
+      state.totalRisk = Math.max(0, state.totalRisk - 0.6);
+    }
+
+    const ev = { type: 'comment', user, text, time, flagged, result,
+                 level: flagged ? 'flag' : 'ok' };
+    pushToFeeds(ev);
+    if (flagged) {
+      addToGuardian(ev);
+      if (result.severity === 'critical') toast('Critical harm detected — escalated');
+    }
+  } else if (roll < 0.82) {
+    /* ---- download ---- */
+    state.downloads++;
+    const ev = { type: 'download', user, time,
+      text: `Downloaded your post — <b>${rand(POSTS)}</b>`,
+      level: 'info' };
+    pushToFeeds(ev);
+  } else {
+    /* ---- reshare ---- */
+    state.reshares++;
+    const ev = { type: 'reshare', user, time,
+      text: `Reshared your post — <b>${rand(POSTS)}</b>`,
+      level: 'ok' };
+    pushToFeeds(ev);
+  }
+  updateStats();
+}
+
+/* =========================================================
+   4. ACCOUNTS
+   ========================================================= */
+const PLATFORM_ICONS = {
+  'Facebook': 'facebook', 'X / Twitter': 'xbrand', 'Instagram': 'instagram',
+  'TikTok': 'tiktok', 'YouTube': 'youtube', 'WhatsApp': 'whatsapp', 'LinkedIn': 'linkedin'
+};
+
+function addAccount(platform, url, { silent = false } = {}) {
+  state.accounts++;
+  const list = $('#acctList');
+  if (list.querySelector('.hint')) list.innerHTML = '';
+  const div = document.createElement('div');
+  div.className = 'acct';
+  div.innerHTML = `
+    <div class="ico">${ICON(PLATFORM_ICONS[platform] || 'link')}</div>
+    <div class="meta">
+      <b>${platform}</b>
+      <small>${url}</small>
+    </div>
+    <span class="badge b-amber">SCANNING…</span>`;
+  list.prepend(div);
+  $('#acctCount').textContent = state.accounts;
+  updateStats();
+
+  setTimeout(() => {
+    div.querySelector('.badge').outerHTML = `<span class="badge b-green">MONITORING</span>`;
+    toast(`${platform} account connected — monitoring enabled`);
+    if (!silent) speak(`${platform} account connected. Monitoring is now active.`);
+  }, 1600);
+}
+
+$('#connectBtn').addEventListener('click', () => {
+  const platform = $('#platformSel').value;
+  const url = $('#profileUrl').value.trim();
+  if (!url || !/^https?:\/\/.+/i.test(url)) {
+    toast('Please enter a valid profile link (https://…)');
+    return;
+  }
+  addAccount(platform, url);
+  $('#profileUrl').value = '';
+});
+
+$('#demoConnect').addEventListener('click', () => {
+  /* Silence any queued / ongoing speech so the demo connects quietly */
+  if ('speechSynthesis' in window) {
+    try { window.speechSynthesis.cancel(); } catch (e) {}
+  }
+  const demos = [
+    ['Facebook', 'https://facebook.com/guardianlink.demo'],
+    ['X / Twitter', 'https://x.com/guardianlink'],
+    ['Instagram', 'https://instagram.com/guardianlink']
+  ];
+  demos.forEach(([p, u], i) =>
+    setTimeout(() => addAccount(p, u, { silent: true }), i * 700)
+  );
+});
+
+/* =========================================================
+   5. CHATBOT
+   ========================================================= */
+const chatlog = $('#chatlog');
+
+function addMsg(text, who = 'bot') {
+  const d = document.createElement('div');
+  d.className = 'msg ' + who;
+  d.innerHTML = text;
+  chatlog.appendChild(d);
+  chatlog.scrollTop = chatlog.scrollHeight;
+  return d;
+}
+
+const BOT_RULES = [
+  { k: /(harass|bully|insult|abuse)/i,
+    r: `I'm sorry that's happening. Here's what I've prepared:<br>
+        • I flagged the accounts involved and muted them from your feed.<br>
+        • I saved screenshots to your evidence vault.<br>
+        • Would you like me to escalate to your trusted contacts?` },
+  { k: /(threat|kill|hurt|attack me|danger)/i,
+    r: `That's a serious safety concern. I've marked it <b>critical</b>.<br>
+        Press the red <b>Report Real-World Attack</b> button if you feel unsafe right now — I will alert your contacts, share your location, and bridge to analog phones.` },
+  { k: /(safe|protect|secure|privacy)/i,
+    r: `Quick safety checklist:<br>
+        1. Lock your profile to friends-only.<br>
+        2. Enable 2FA on every connected account.<br>
+        3. Never share your address or phone number publicly.<br>
+        4. Use the block + report flow — I can do it for you automatically.` },
+  { k: /(report|police|emergency|help)/i,
+    r: `I can escalate this instantly. Choose one:<br>
+        • <b>Real-world attack</b> → press the red SOS button.<br>
+        • <b>Online abuse</b> → open AI Guardian → Escalate.<br>
+        • <b>Analog bridge</b> → I can send an SSD alert to a feature phone.` },
+  { k: /(hello|hi|hey)/i, r: `Hello. I'm your GuardianLink companion. I can monitor your accounts, explain flagged comments, or get help to you fast. What's going on?` },
+  { k: /(thank)/i, r: `Always here. Stay safe out there.` },
+  { k: /(sign|avatar|deaf|blind|accessib)/i, r: `I sign everything I say through the AI avatar on the right, and the voice assistant can narrate the whole screen. Both are always on.` },
+  { k: /(download|reshare|share)/i, r: `I've logged <b>${state.downloads}</b> downloads and <b>${state.reshares}</b> reshares of your posts so far. You can see the live stream in the Monitor tab.` }
+];
+
+function botReply(userText) {
+  const found = BOT_RULES.find(r => r.k.test(userText));
+  const reply = found ? found.r :
+    `I've noted that. I'm watching your connected accounts in real time — nothing harmful matches your message yet, but I'll flag anything that does. You can also say "report attack" or "read my alerts".`;
+  addMsg(reply, 'bot');
+  speak(reply.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim());
+}
+
+function sendChat(text) {
+  if (!text.trim()) return;
+  addMsg(text.replace(/</g, '&lt;'), 'me');
+  setTimeout(() => botReply(text), 550);
+}
+
+$('#chatSend').addEventListener('click', () => {
+  const v = $('#chatInput').value;
+  $('#chatInput').value = '';
+  sendChat(v);
+});
+$('#chatInput').addEventListener('keydown', e => {
+  if (e.key === 'Enter') { const v = e.target.value; e.target.value = ''; sendChat(v); }
+});
+$$('#chatChips .chip').forEach(c =>
+  c.addEventListener('click', () => sendChat(c.textContent))
+);
+
+/* ---- speech recognition ---- */
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+let recognizer = null;
+
+function startListening(btn, onResult) {
+  if (!SR) {
+    toast('Voice input not supported in this browser — please type instead.');
+    return;
+  }
+  if (recognizer) { try { recognizer.stop(); } catch (e) {} }
+  recognizer = new SR();
+  recognizer.lang = 'en-US';
+  recognizer.interimResults = false;
+  recognizer.maxAlternatives = 1;
+  btn.classList.add('rec');
+  recognizer.onresult = e => onResult(e.results[0][0].transcript);
+  recognizer.onerror = () => toast('Microphone error — check permissions.');
+  recognizer.onend = () => btn.classList.remove('rec');
+  try { recognizer.start(); } catch (e) { btn.classList.remove('rec'); }
+}
+
+$('#micBtn').addEventListener('click', function () {
+  startListening(this, text => {
+    addMsg(text, 'me');
+    setTimeout(() => botReply(text), 450);
+  });
+});
+
+/* =========================================================
+   6. VOICE ASSISTANT (BLIND / LOW-VISION)
+   ========================================================= */
+$$('[data-narrate]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const kind = btn.dataset.narrate;
+    let text = '';
+    if (kind === 'dashboard') {
+      text = `Dashboard. ${state.comments} comments scanned. ${state.flagged} flagged as harmful. ` +
+             `${state.downloads} downloads tracked. ${state.reshares} reshares tracked. ` +
+             `${state.accounts} accounts connected. Overall harm risk is ${Math.round(state.totalRisk)} percent.`;
+    } else if (kind === 'alerts') {
+      const first = $('#guardianList .feed-item');
+      text = first
+        ? `Latest alert: ${first.querySelector('.fi-text').textContent}.`
+        : `There are no flagged alerts right now. Your accounts are clean.`;
+    } else {
+      text = `You can say: read my alerts, describe dashboard, report attack, call for help, or ask me to sign a message.`;
+    }
+    addMsg(text, 'bot');
+    speak(text, { sign: true });
+    toast('Narrating…');
+  });
+});
+
+$('#blindMic').addEventListener('click', function () {
+  startListening(this, text => {
+    const t = text.toLowerCase();
+    addMsg(text, 'me');
+    if (/report|attack|emergency/.test(t)) {
+      openSOS();
+    } else if (/alert/.test(t)) {
+      const first = $('#guardianList .feed-item');
+      const msg = first ? `Latest alert: ${first.querySelector('.fi-text').textContent}` : 'No alerts right now.';
+      addMsg(msg, 'bot'); speak(msg);
+    } else if (/dashboard|status/.test(t)) {
+      const msg = `${state.comments} comments scanned, ${state.flagged} flagged, risk ${Math.round(state.totalRisk)} percent.`;
+      addMsg(msg, 'bot'); speak(msg);
+    } else {
+      botReply(text);
+    }
+  });
+});
+
+/* =========================================================
+   7. AAC (NON-VERBAL USERS)
+   ========================================================= */
+const AAC_PHRASES = [
+  { i: 'alert',     t: 'I need help right now' },
+  { i: 'octagon',   t: 'There is danger near me' },
+  { i: 'hand',      t: 'Please stop' },
+  { i: 'medical',   t: 'I need medical assistance' },
+  { i: 'home',      t: 'I want to go home' },
+  { i: 'water',     t: 'I need water' },
+  { i: 'warncircle',t: 'I am scared' },
+  { i: 'check',     t: 'I am safe' },
+  { i: 'phone',     t: 'Call my emergency contact' },
+  { i: 'star',      t: 'Call the police' },
+  { i: 'users',     t: 'I need a trusted person' },
+  { i: 'heart',     t: 'Thank you for helping me' }
+];
+
+AAC_PHRASES.forEach(p => {
+  const b = document.createElement('button');
+  b.innerHTML = `<span class="e">${ICON(p.i)}</span>${p.t}`;
+  b.addEventListener('click', () => {
+    speak(p.t, { sign: true });
+    toast('Spoken + signed: ' + p.t);
+    if (/help|danger|police|medical|emergency/i.test(p.t)) {
+      toast('Also broadcast to trusted contacts via SSD bridge');
+      if (state.bridgeConnected) ssdSend(`AAC: ${p.t}`);
+    }
+  });
+  $('#aacGrid').appendChild(b);
+});
+
+/* =========================================================
+   8. SIGN INPUT
+   ========================================================= */
+$('#signBtn').addEventListener('click', () => {
+  const v = $('#signInput').value.trim();
+  if (!v) { toast('Type something to sign first'); return; }
+  speak(v, { sign: true });
+  toast('Signing + speaking');
+  $('#signInput').value = '';
+});
+
+$('#signDemo').addEventListener('click', () => {
+  signQueue = ['HELLO', 'SAFE', 'HELP', 'THANKYOU'];
+  processSignQueue();
+  toast('Playing demo sign sequence');
+});
+
+/* =========================================================
+   9. SSD ANALOG BRIDGE
+   ========================================================= */
+const ssdLog = $('#ssdLog');
+
+function ssdLine(text, cls = '') {
+  const d = document.createElement('div');
+  if (cls) d.className = cls;
+  d.innerHTML = `<span class="dim">[${timeStr()}]</span> ${text}`;
+  ssdLog.appendChild(d);
+  ssdLog.scrollTop = ssdLog.scrollHeight;
+}
+
+function setBridge(on) {
+  state.bridgeConnected = on;
+  $('#bridgePill').innerHTML = `<i></i> Analog Bridge: ${on ? 'linked' : 'offline'}`;
+  $('#bridgePill').classList.toggle('on', on);
+  $('#bridgeBadge').textContent = on ? 'LINKED' : 'OFFLINE';
+  $('#bridgeBadge').className = 'badge ' + (on ? 'b-green' : 'b-amber');
+}
+
+$('#ssdBridge').addEventListener('click', () => {
+  const num = $('#analogNumber').value;
+  ssdLog.innerHTML = '';
+  const steps = [
+    ['AT+CGDCONT=1,"IP","ssd.analog.gw"', 'dim'],
+    ['OK', ''],
+    [`ATD*99***1#  → dialing ${num}`, 'warn'],
+    ['CONNECT 9600/RLP', ''],
+    ['PPP negotiation ......... OK', ''],
+    ['SSD session established — channel 1', ''],
+    ['USSD fallback armed: *123#', 'dim'],
+    ['DTMF relay ready', 'dim'],
+    ['Analog bridge ONLINE (latency 240 ms)', '']
+  ];
+  steps.forEach((s, i) => setTimeout(() => ssdLine(s[0], s[1]), i * 420));
+  setTimeout(() => {
+    setBridge(true);
+    toast('SSD analog bridge established');
+    speak('Analog phone bridge connected. Legacy phones can now receive your alerts.');
+  }, steps.length * 420);
+});
+
+$('#ssdHang').addEventListener('click', () => {
+  ssdLine('ATH  → link terminated', 'err');
+  setBridge(false);
+  toast('Analog bridge disconnected');
+});
+
+function ssdSend(payload) {
+  ssdLine(`AT+SSD=1,"SOS","${payload}"`, 'warn');
+  setTimeout(() => ssdLine('+SSD: 1,"ACK",4', ''), 500);
+}
+
+$('#ssdBroadcast').addEventListener('click', () => {
+  if (!state.bridgeConnected) {
+    toast('Bridge offline — establishing SSD link first…');
+    $('#ssdBridge').click();
+    setTimeout(() => $('#ssdBroadcast').click(), 4200);
+    return;
+  }
+  ssdSend('GUARDIANLINK SOS — user needs immediate help');
+  setTimeout(() => ssdLine('Broadcast sent to 3 analog contacts', ''), 900);
+  toast('SOS broadcast to analog phones');
+  speak('SOS broadcast sent to your analog contacts.');
+});
+
+/* =========================================================
+   10. SOS — REAL-WORLD ATTACK
+   ========================================================= */
+const sosModal = $('#sosModal');
+let sosTimers = [];
+
+function openSOS() {
+  sosModal.classList.add('show');
+  const steps = $$('#sosSteps li');
+  steps.forEach(s => s.classList.remove('done'));
+  $('#sosLead').textContent = 'Escalating your emergency broadcast now…';
+  sosTimers.forEach(clearTimeout);
+  sosTimers = [];
+
+  speak('Emergency reported. Alerting your trusted contacts and sharing your location now.');
+
+  steps.forEach((s, i) => {
+    sosTimers.push(setTimeout(() => {
+      s.classList.add('done');
+      if (i === 1) toast('Trusted contacts notified');
+      if (i === 3) {
+        if (state.bridgeConnected) ssdSend('EMERGENCY: real-world attack reported');
+        else ssdLine('SSD bridge offline — falling back to SMS gateway', 'err');
+      }
+    }, 700 * (i + 1)));
+  });
+
+  sosTimers.push(setTimeout(() => {
+    $('#sosLead').textContent = 'Help is on the way. Trusted contacts, emergency services and analog phones have been alerted. Stay on this screen.';
+    toast('Emergency escalation complete');
+  }, 700 * (steps.length + 1)));
+}
+
+$('#sosBtn').addEventListener('click', openSOS);
+
+$('#sosClose').addEventListener('click', () => {
+  sosModal.classList.remove('show');
+  sosTimers.forEach(clearTimeout);
+});
+$('#sosCancel').addEventListener('click', () => {
+  sosTimers.forEach(clearTimeout);
+  sosModal.classList.remove('show');
+  toast('Alarm cancelled');
+  speak('Alarm cancelled.');
+});
+
+/* =========================================================
+   11. TABS
+   ========================================================= */
+$$('#tabs .tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    $$('#tabs .tab').forEach(t => t.classList.remove('active'));
+    tab.classList.add('active');
+    $$('.view').forEach(v => v.classList.remove('active'));
+    $('#view-' + tab.dataset.view).classList.add('active');
+  });
+});
+
+/* =========================================================
+   12. FEED FILTERS
+   ========================================================= */
+$$('.filter-btn').forEach(b => {
+  b.addEventListener('click', () => {
+    $$('.filter-btn').forEach(x => x.classList.remove('active'));
+    b.classList.add('active');
+    state.filter = b.dataset.filter;
+
+    const main = $('#mainFeed');
+    main.innerHTML = '';
+    storedEvents.filter(matchesFilter).slice(-60).forEach(ev => {
+      main.prepend(makeFeedItem(ev));
+    });
+  });
+});
+
+/* =========================================================
+   13. BOOT
+   ========================================================= */
+function boot() {
+  addMsg(`Hello — I'm your <b>GuardianLink companion</b>.<br>
+          I monitor your connected accounts for harmful comments, track downloads and reshares,
+          and I can get help to you instantly.<br><br>
+          You can type, or press the microphone to speak. Everything I say is also signed by the avatar.`, 'bot');
+
+  /* initial burst — arrives quickly, one after the other */
+  for (let i = 0; i < 8; i++) setTimeout(generateEvent, i * 120);
+
+  /* continuous simulated stream — one event every 5 seconds */
+  setInterval(generateEvent, 5000);
+
+  updateStats();
+  setBridge(false);
+  ssdLine('SSD subsystem initialised — awaiting user action', 'dim');
+
+  setTimeout(() => speak('GuardianLink is online. Monitoring is active.', { sign: true }), 900);
+}
+
+boot();
+</script>
+</body>
+</html>
